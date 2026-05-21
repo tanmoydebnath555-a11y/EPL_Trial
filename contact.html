@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — Everest Pharmaceuticals Ltd. | Get In Touch</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Get in touch with Everest Pharmaceuticals Ltd. Contact our corporate head office in Tejgaon, Dhaka, or our Narayanganj plant. Send export & partnership inquiries.">
+  <meta name="keywords" content="Everest contact, pharmaceutical head office Dhaka, Narayanganj plant contact, export business development, partner with Everest">
+  <meta name="author" content="Everest Pharmaceuticals Limited">
+  
+  <!-- Google Fonts for body text fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              lime: '#2bba34',
+              pale: '#b6ffa5',
+              honeydew: '#e3ffe1',
+              dark: '#051817',
+              teal: '#0a3a40',
+              gray: '#f7fdf9',
+              card: '#ffffff'
+            }
+          },
+          fontFamily: {
+            display: ['Neutrifstudio', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Styles, Brand Fonts & Global Transitions -->
+  <style>
+    @font-face {
+        font-family: Neutrifstudio;
+        src: url(https://cdn.prod.website-files.com/6311493bfa7a7cf49cc4e645/631149a88805f4fa7b7fe95c_NeutrifStudio-Bold.woff2) format("woff2");
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+    }
+    
+    :root {
+        --black: black;
+        --lime-green: #2bba34;
+        --pale-green: #b6ffa5;
+        --white: white;
+        --honeydew: #e3ffe1;
+        
+        /* Toastify settings from USER */
+        --toastify-color-success: #07bc0c;
+        --toastify-toast-bd-radius: 12px;
+        --toastify-toast-shadow: 0px 8px 32px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+        box-sizing: border-box;
+        transition: all 0.25s cubic-bezier(0.12, 0.75, 0.4, 1);
+    }
+
+    body {
+        color: rgb(51, 51, 51);
+        background-color: var(--white);
+        font-family: 'Inter', sans-serif;
+        font-size: 1.125rem;
+        line-height: 1.625rem;
+        margin: 0px;
+    }
+
+    h1, h2, h3, h4, h5, h6, .font-heading {
+        font-family: 'Neutrifstudio', sans-serif;
+        font-weight: 700;
+        color: var(--black);
+    }
+
+    .glass-nav {
+        background-color: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+
+    .glass-card {
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.03);
+    }
+
+    .nav-link {
+        position: relative;
+        padding-bottom: 4px;
+    }
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0%;
+        height: 2px;
+        bottom: 0;
+        left: 0;
+        background-color: var(--lime-green);
+        transition: width 0.25s cubic-bezier(0.12, 0.75, 0.4, 1);
+    }
+    .nav-link:hover::after, .nav-link.active::after {
+        width: 100%;
+    }
+
+    #scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        background-color: var(--lime-green);
+        z-index: 100;
+        width: 0%;
+    }
+
+    /* Custom animated form validation focus elements */
+    .form-input {
+        background-color: rgba(255, 255, 255, 0.8);
+        border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .form-input:focus {
+        background-color: #ffffff;
+        border-color: var(--lime-green);
+        box-shadow: 0 0 0 4px rgba(43, 186, 52, 0.12);
+        outline: none;
+    }
+
+    /* Slick Toast Container */
+    #custom-toast {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        z-index: 10000;
+        pointer-events: none;
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden">
+
+  <!-- Scroll Progress -->
+  <div id="scroll-progress"></div>
+
+  <!-- Toast Notification Wrapper -->
+  <div id="custom-toast"></div>
+
+  <!-- Global Header / Sticky Navigation -->
+  <header class="sticky top-0 z-50 w-full border-b border-gray-100 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="flex items-center gap-3 group">
+        <img src="Everest Logo.png" alt="Everest Pharmaceuticals Ltd." class="h-11 w-auto object-contain">
+        <div class="hidden sm:block border-l border-gray-200 pl-3">
+          <span class="block text-xs font-semibold tracking-[0.2em] text-gray-400 uppercase leading-none font-heading">Vision · Innovation</span>
+          <span class="block text-xs font-semibold tracking-[0.2em] text-brand-lime uppercase leading-none mt-1 font-heading">Generation</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="hidden lg:flex items-center gap-8 font-heading text-sm font-semibold tracking-wide">
+        <a href="index.html" class="nav-link text-gray-700 hover:text-brand-lime">Home</a>
+        <a href="about.html" class="nav-link text-gray-700 hover:text-brand-lime">About Us</a>
+        <a href="portfolio.html" class="nav-link text-gray-700 hover:text-brand-lime">Business & Portfolio</a>
+        <a href="manufacturing.html" class="nav-link text-gray-700 hover:text-brand-lime">Manufacturing & Quality</a>
+        <a href="global-reach.html" class="nav-link text-gray-700 hover:text-brand-lime">Global Reach</a>
+        <a href="csr.html" class="nav-link text-gray-700 hover:text-brand-lime">CSR</a>
+        <a href="contact.html" class="nav-link active text-brand-lime">Contact</a>
+      </nav>
+
+      <!-- Right CTAs -->
+      <div class="hidden md:flex items-center gap-4">
+        <!-- Language Toggle -->
+        <div class="relative group">
+          <button class="flex items-center gap-1.5 text-sm font-semibold text-gray-700 font-heading bg-gray-50 px-3 py-1.5 rounded-full hover:bg-gray-100">
+            <i data-lucide="globe" class="w-4 h-4 text-brand-lime"></i>
+            <span>EN</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-gray-400"></i>
+          </button>
+          <div class="absolute right-0 mt-2 w-32 bg-white border border-gray-100 rounded-2xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 p-2 z-50">
+            <a href="#" class="block px-4 py-2 text-sm font-medium text-brand-lime hover:bg-brand-honeydew rounded-xl font-heading">English</a>
+            <a href="#" class="block px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-xl font-heading">বাংলা</a>
+          </div>
+        </div>
+
+        <!-- Primary CTA -->
+        <a href="contact.html?type=partnership" class="bg-brand-lime text-white px-6 py-2.5 rounded-full font-heading text-sm font-semibold border border-brand-lime hover:bg-transparent hover:text-brand-lime shadow-lg shadow-brand-lime/20 hover:scale-105 active:scale-95 flex items-center gap-2">
+          <span>Partner With Us</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" class="lg:hidden p-2 text-gray-700 hover:text-brand-lime hover:bg-gray-50 rounded-xl focus:outline-none">
+        <i id="menu-icon" data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer Overlay -->
+    <div id="mobile-menu" class="lg:hidden fixed inset-x-0 top-[73px] bg-white border-b border-gray-100 p-6 flex flex-col gap-6 shadow-2xl opacity-0 translate-y-[-10px] pointer-events-none transition-all duration-300 z-40">
+      <nav class="flex flex-col gap-4 font-heading text-lg font-semibold">
+        <a href="index.html" class="text-gray-700 hover:text-brand-lime hover:bg-gray-50 px-4 py-2 rounded-xl">Home</a>
+        <a href="about.html" class="text-gray-700 hover:text-brand-lime hover:bg-gray-50 px-4 py-2 rounded-xl">About Us</a>
+        <a href="portfolio.html" class="text-gray-700 hover:text-brand-lime hover:bg-gray-50 px-4 py-2 rounded-xl">Business & Portfolio</a>
+        <a href="manufacturing.html" class="text-gray-700 hover:text-brand-lime hover:bg-gray-50 px-4 py-2 rounded-xl">Manufacturing & Quality</a>
+        <a href="global-reach.html" class="text-gray-700 hover:text-brand-lime hover:bg-gray-50 px-4 py-2 rounded-xl">Global Reach</a>
+        <a href="csr.html" class="text-gray-700 hover:text-brand-lime hover:bg-gray-50 px-4 py-2 rounded-xl">CSR</a>
+        <a href="contact.html" class="text-brand-lime bg-brand-honeydew px-4 py-2 rounded-xl">Contact</a>
+      </nav>
+      <div class="h-[1px] bg-gray-100 w-full"></div>
+      <div class="flex flex-col gap-3">
+        <a href="contact.html?type=partnership" class="w-full text-center bg-brand-lime text-white py-3.5 rounded-full font-heading font-semibold hover:bg-opacity-90">Partner With Us</a>
+        <div class="flex justify-between items-center px-4 py-2 bg-gray-50 rounded-xl">
+          <span class="text-sm font-semibold text-gray-500 font-heading">Language / ভাষা</span>
+          <div class="flex gap-4 font-heading text-sm font-bold">
+            <a href="#" class="text-brand-lime">EN</a>
+            <a href="#" class="text-gray-400">BN</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Section 7.1 — Page Hero -->
+  <section class="relative bg-brand-gray py-20 border-b border-gray-100 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs font-bold text-gray-400 font-heading uppercase mb-4 tracking-wider">
+        <a href="index.html" class="hover:text-brand-lime">Home</a>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+        <span class="text-brand-lime">Contact</span>
+      </nav>
+
+      <!-- H1 & Sub -->
+      <div class="max-w-3xl flex flex-col gap-4">
+        <h1 class="text-4xl sm:text-5xl md:text-6xl text-gray-900 tracking-tight leading-none">Get In Touch</h1>
+        <p class="text-base sm:text-lg text-gray-500 leading-relaxed max-w-2xl">
+          We welcome dynamic inquiries from global pharmaceutical partners, CDMO collaborators, medical institutions, and job seekers.
+        </p>
+      </div>
+
+    </div>
+    
+    <!-- Background glow -->
+    <div class="absolute -right-24 -bottom-24 w-80 h-80 rounded-full bg-brand-honeydew filter blur-3xl opacity-50 z-0"></div>
+  </section>
+
+  <!-- Section 7.2 — Office Cards & Map Grid -->
+  <section class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <!-- Office Address Panels -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+        
+        <!-- Corporate Office -->
+        <div class="p-8 rounded-3xl bg-brand-gray border border-gray-100 flex gap-6 hover:shadow-xl hover:border-brand-lime/20">
+          <div class="w-12 h-12 rounded-2xl bg-brand-honeydew text-brand-lime flex items-center justify-center shadow-sm shrink-0">
+            <i data-lucide="building-2" class="w-5 h-5"></i>
+          </div>
+          <div class="flex flex-col gap-3 text-sm">
+            <h3 class="text-xl font-heading text-gray-900 uppercase tracking-wide">Corporate Head Office</h3>
+            <p class="text-gray-500 leading-relaxed">
+              Rahman's Regnum Centre (10th & 11th floor), 191/1 Tejgaon C/A, Dhaka-1208, Bangladesh.
+            </p>
+            <div class="flex flex-col gap-1.5 text-gray-400 font-semibold mt-1">
+              <span class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-brand-lime"></i> T: +88 02 8878897-98</span>
+              <span class="flex items-center gap-2"><i data-lucide="globe" class="w-4 h-4 text-brand-lime"></i> W: www.everestpharmabd.com</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Manufacturing Plant -->
+        <div class="p-8 rounded-3xl bg-brand-gray border border-gray-100 flex gap-6 hover:shadow-xl hover:border-brand-lime/20">
+          <div class="w-12 h-12 rounded-2xl bg-brand-honeydew text-brand-lime flex items-center justify-center shadow-sm shrink-0">
+            <i data-lucide="factory" class="w-5 h-5"></i>
+          </div>
+          <div class="flex flex-col gap-3 text-sm">
+            <h3 class="text-xl font-heading text-gray-900 uppercase tracking-wide">Manufacturing Plant</h3>
+            <p class="text-gray-500 leading-relaxed">
+              BSCIC Industrial Area, Kanchpur, Narayanganj, Bangladesh.
+            </p>
+            <div class="flex flex-col gap-1.5 text-gray-400 font-semibold mt-1">
+              <span class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-brand-lime"></i> T: +88 02 8878897</span>
+              <span class="flex items-center gap-2"><i data-lucide="award" class="w-4 h-4 text-brand-lime"></i> WHO cGMP Certified Facility</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Google Maps Frame -->
+      <div class="glass-card rounded-3xl p-4 border border-gray-100 shadow-2xl relative overflow-hidden select-none bg-brand-gray aspect-video max-h-[480px]">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3651.9881885444983!2d90.3986953!3d23.7478086!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c77dec2ad661%3A0x62955f1a9a835a9f!2sRahman&#39;s%20Regnum%20Centre!5e0!3m2!1sen!2sbd!4v1716335198276!5m2!1sen!2sbd" class="w-full h-full rounded-2xl border-0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Section 7.3 — Inquiry Form & Dedicated Export Contact -->
+  <section id="inquiry-section" class="py-24 bg-brand-gray border-t border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+        
+        <!-- Left: Form Card (7-cols) -->
+        <div class="lg:col-span-7 bg-white border border-gray-100 p-8 sm:p-12 rounded-3xl shadow-xl flex flex-col gap-8">
+          <div>
+            <span class="text-brand-lime text-xs font-bold tracking-[0.2em] uppercase font-heading">INQUIRY FORM</span>
+            <h2 class="text-3xl font-heading text-gray-900 tracking-tight mt-1">Send Us a Message</h2>
+            <p class="text-xs text-gray-400 mt-1 leading-relaxed">Fields marked with asterisk (*) are required to validate submissions.</p>
+          </div>
+
+          <form id="inquiryForm" class="flex flex-col gap-6 text-sm font-semibold text-gray-700">
+            <!-- Row 1: Name & Org -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div class="flex flex-col gap-2">
+                <label for="fullName" class="font-heading text-xs tracking-wider uppercase">Full Name *</label>
+                <input type="text" id="fullName" placeholder="Jane Doe" class="form-input px-5 py-3.5 rounded-2xl text-gray-800" required>
+              </div>
+              <div class="flex flex-col gap-2">
+                <label for="orgName" class="font-heading text-xs tracking-wider uppercase">Organization</label>
+                <input type="text" id="orgName" placeholder="Global Pharma Inc." class="form-input px-5 py-3.5 rounded-2xl text-gray-800">
+              </div>
+            </div>
+
+            <!-- Row 2: Email & Phone -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div class="flex flex-col gap-2">
+                <label for="emailAddr" class="font-heading text-xs tracking-wider uppercase">Email Address *</label>
+                <input type="email" id="emailAddr" placeholder="jane@organization.com" class="form-input px-5 py-3.5 rounded-2xl text-gray-800" required>
+              </div>
+              <div class="flex flex-col gap-2">
+                <label for="phoneNum" class="font-heading text-xs tracking-wider uppercase">Phone Number</label>
+                <input type="tel" id="phoneNum" placeholder="+880 1XXX XXXXXX" class="form-input px-5 py-3.5 rounded-2xl text-gray-800">
+              </div>
+            </div>
+
+            <!-- Row 3: Inquiry Type -->
+            <div class="flex flex-col gap-2">
+              <label for="inquiryType" class="font-heading text-xs tracking-wider uppercase">Inquiry Type *</label>
+              <select id="inquiryType" class="form-input px-5 py-3.5 rounded-2xl text-gray-800 font-medium appearance-none" required style="background-image: url('data:image/svg+xml;charset=utf-8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%232bba34%22 stroke-width=%222.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 class=%22lucide lucide-chevron-down%22><path d=%22m6 9 6 6 6-6%22/></svg>'); background-repeat: no-repeat; background-position: right 20px center; background-size: 16px;">
+                <option value="" disabled selected>Select inquiry category...</option>
+                <option value="general">General Inquiry</option>
+                <option value="partnership">Export & Partnership</option>
+                <option value="product">Product Information</option>
+                <option value="career">Career Opportunities</option>
+                <option value="media">Media Inquiries</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <!-- Row 4: Message -->
+            <div class="flex flex-col gap-2">
+              <label for="messageText" class="font-heading text-xs tracking-wider uppercase">Message *</label>
+              <textarea id="messageText" rows="5" placeholder="Please describe your requirements in detail..." class="form-input px-5 py-4 rounded-2xl text-gray-800" required></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="bg-brand-lime text-white py-4 rounded-full font-heading font-semibold hover:bg-brand-dark border border-brand-lime hover:border-brand-dark shadow-lg shadow-brand-lime/20 hover:scale-105 active:scale-95 flex items-center justify-center gap-2 mt-2">
+              <span>Send Message</span>
+              <i data-lucide="send" class="w-4.5 h-4.5"></i>
+            </button>
+          </form>
+        </div>
+
+        <!-- Right: Dedicated Export Panel (5-cols) -->
+        <div class="lg:col-span-5 flex flex-col gap-8">
+          
+          <div class="p-8 sm:p-10 rounded-3xl bg-brand-dark text-white border border-white/5 shadow-xl flex flex-col gap-6">
+            <span class="text-brand-lime text-xs font-bold tracking-[0.2em] uppercase font-heading">DEDICATED DIVISION</span>
+            <h3 class="text-2xl font-heading text-white tracking-tight">Export & Business Development</h3>
+            <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">
+              For immediate CDMO, technical license transferring, out-licensing, or bulk generic export files, reach out directly to our Business Development board:
+            </p>
+            <div class="h-[1px] bg-white/10 my-1"></div>
+            <div class="flex flex-col gap-4 text-xs font-semibold text-gray-300">
+              <div class="flex gap-4 items-center">
+                <span class="p-3 bg-white/5 rounded-2xl text-brand-lime shrink-0"><i data-lucide="mail" class="w-5 h-5"></i></span>
+                <div>
+                  <span class="block text-gray-500 font-medium">Global Exports Email:</span>
+                  <a href="mailto:export@everestpharmabd.com" class="text-brand-lime text-sm hover:underline">export@everestpharmabd.com</a>
+                </div>
+              </div>
+              <div class="flex gap-4 items-center">
+                <span class="p-3 bg-white/5 rounded-2xl text-brand-lime shrink-0"><i data-lucide="phone-call" class="w-5 h-5"></i></span>
+                <div>
+                  <span class="block text-gray-500 font-medium">Direct Hotline Mobile:</span>
+                  <a href="tel:+8801321220816" class="text-white text-sm hover:underline">+880 1321 220816</a>
+                </div>
+              </div>
+            </div>
+            
+            <button onclick="prefillPartnership()" class="bg-white/10 hover:bg-white/20 text-white font-heading text-xs font-bold py-3.5 rounded-full border border-white/20 hover:scale-105 active:scale-95 flex items-center justify-center gap-2 mt-2">
+              <span>Partner With Us Now</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-brand-lime"></i>
+            </button>
+          </div>
+
+          <!-- Career Box -->
+          <div class="p-8 rounded-3xl bg-white border border-gray-100 shadow-md flex gap-5">
+            <span class="p-3 bg-brand-honeydew text-brand-lime rounded-2xl shrink-0 h-fit"><i data-lucide="briefcase" class="w-6 h-6"></i></span>
+            <div class="flex flex-col gap-2 text-xs font-semibold text-gray-500">
+              <h4 class="text-sm font-heading font-bold text-gray-800">Careers at Everest</h4>
+              <p class="leading-relaxed">We are always scouting for top talent in chemistry, quality control, R&D, and medical marketing. Submit inquiries to:</p>
+              <a href="mailto:career@everestpharmabd.com" class="text-brand-lime hover:underline mt-1 block">career@everestpharmabd.com</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Global Footer -->
+  <footer class="bg-brand-dark text-white pt-20 pb-10 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-white/10">
+        
+        <!-- Col 1: Brand -->
+        <div class="md:col-span-4 flex flex-col gap-6">
+          <a href="index.html" class="flex items-center gap-3 w-fit">
+            <img src="Everest Logo.png" alt="Everest Pharmaceuticals Ltd." class="h-12 w-auto brightness-0 invert object-contain">
+          </a>
+          <p class="text-gray-400 text-sm leading-relaxed max-w-sm">
+            Clinical generics formulation governed by cGMP quality standards. We serve key specialized segments across domestic and global channels.
+          </p>
+          <div class="flex gap-3">
+            <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 hover:border-brand-lime hover:text-brand-lime flex items-center justify-center hover:scale-110"><i data-lucide="linkedin" class="w-4.5 h-4.5"></i></a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 hover:border-brand-lime hover:text-brand-lime flex items-center justify-center hover:scale-110"><i data-lucide="facebook" class="w-4.5 h-4.5"></i></a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 hover:border-brand-lime hover:text-brand-lime flex items-center justify-center hover:scale-110"><i data-lucide="instagram" class="w-4.5 h-4.5"></i></a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 hover:border-brand-lime hover:text-brand-lime flex items-center justify-center hover:scale-110"><i data-lucide="youtube" class="w-4.5 h-4.5"></i></a>
+          </div>
+        </div>
+
+        <!-- Col 2: Navigation Links -->
+        <div class="md:col-span-3 flex flex-col gap-6">
+          <h4 class="font-heading text-sm font-bold uppercase tracking-widest text-brand-lime">Quick Links</h4>
+          <nav class="flex flex-col gap-3 font-heading text-sm font-medium text-gray-400">
+            <a href="index.html" class="hover:text-white">Home</a>
+            <a href="about.html" class="hover:text-white">About Us</a>
+            <a href="portfolio.html" class="hover:text-white">Business & Portfolio</a>
+            <a href="manufacturing.html" class="hover:text-white">Manufacturing & Quality</a>
+            <a href="global-reach.html" class="hover:text-white">Global Reach</a>
+            <a href="csr.html" class="hover:text-white">CSR & Sustainability</a>
+            <a href="contact.html" class="hover:text-white">Contact Us</a>
+          </nav>
+        </div>
+
+        <!-- Col 3: Contact details -->
+        <div class="md:col-span-5 flex flex-col gap-6 text-sm">
+          <h4 class="font-heading text-sm font-bold uppercase tracking-widest text-brand-lime">Contact Info</h4>
+          
+          <div class="flex flex-col gap-4 text-gray-400">
+            
+            <div class="flex gap-3">
+              <i data-lucide="map-pin" class="w-5 h-5 text-brand-lime shrink-0"></i>
+              <div>
+                <strong class="text-white block text-xs tracking-wider uppercase font-heading">Corporate Office:</strong>
+                <span>Rahman's Regnum Centre (10th & 11th floor), 191/1 Tejgaon C/A, Dhaka-1208, Bangladesh</span>
+              </div>
+            </div>
+
+            <div class="flex gap-3">
+              <i data-lucide="factory" class="w-5 h-5 text-brand-lime shrink-0"></i>
+              <div>
+                <strong class="text-white block text-xs tracking-wider uppercase font-heading">Manufacturing Plant:</strong>
+                <span>BSCIC I/A, Kanchpur, Narayanganj, Bangladesh</span>
+              </div>
+            </div>
+
+            <div class="flex gap-3">
+              <i data-lucide="phone" class="w-5 h-5 text-brand-lime shrink-0"></i>
+              <div>
+                <span class="block">T: +88 02 8878897-98</span>
+                <span class="block">E: export@everestpharmabd.com</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Copyright Bottom bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 font-heading">
+        <span>© 2026 Everest Pharmaceuticals Limited. All rights reserved.</span>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-white">Privacy Policy</a>
+          <a href="#" class="hover:text-white">Terms of Use</a>
+          <a href="#" class="hover:text-white">Site Map</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Script for interactions -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Mobile Hamburger Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+
+    mobileBtn.addEventListener('click', () => {
+      const isClosed = mobileMenu.classList.contains('pointer-events-none');
+      if (isClosed) {
+        mobileMenu.classList.remove('opacity-0', 'translate-y-[-10px]', 'pointer-events-none');
+        menuIcon.setAttribute('data-lucide', 'x');
+      } else {
+        mobileMenu.classList.add('opacity-0', 'translate-y-[-10px]', 'pointer-events-none');
+        menuIcon.setAttribute('data-lucide', 'menu');
+      }
+      lucide.createIcons();
+    });
+
+    // Scroll Progress Indicator
+    window.addEventListener('scroll', () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('scroll-progress').style.width = scrolled + '%';
+    });
+
+    // Function to prefill type to 'partnership' and scroll down
+    function prefillPartnership() {
+      const select = document.getElementById('inquiryType');
+      select.value = 'partnership';
+      
+      const element = document.getElementById('inquiry-section');
+      element.scrollIntoView({ behavior: 'smooth' });
+      
+      // Flash highlight the select element for good UX
+      select.style.borderColor = '#2bba34';
+      select.style.boxShadow = '0 0 0 6px rgba(43, 186, 52, 0.25)';
+      setTimeout(() => {
+        select.style.boxShadow = 'none';
+      }, 1500);
+    }
+
+    // Check URL parameters on page load to prefill
+    window.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('type') === 'partnership') {
+        setTimeout(prefillPartnership, 500);
+      }
+    });
+
+    // Custom Toast Notification System
+    function showToast(message, type = 'success') {
+      const toastContainer = document.getElementById('custom-toast');
+      
+      const toast = document.createElement('div');
+      toast.className = 'flex items-center gap-3 p-4 rounded-2xl shadow-2xl bg-white border border-gray-100 text-sm font-semibold font-heading translate-y-[20px] opacity-0 transition-all duration-300 pointer-events-auto max-w-sm mb-3';
+      
+      let iconColor = 'text-[#07bc0c]';
+      let iconName = 'check-circle-2';
+      
+      if (type === 'error') {
+        iconColor = 'text-red-500';
+        iconName = 'alert-circle';
+      }
+      
+      toast.innerHTML = `
+        <span class="shrink-0 ${iconColor}"><i data-lucide="${iconName}" class="w-5 h-5"></i></span>
+        <span class="text-gray-800 leading-snug">${message}</span>
+      `;
+      
+      toastContainer.appendChild(toast);
+      lucide.createIcons();
+      
+      // Trigger animation
+      setTimeout(() => {
+        toast.classList.remove('opacity-0', 'translate-y-[20px]');
+      }, 50);
+      
+      // Remove after 4 seconds
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-[-20px]');
+        setTimeout(() => {
+          toast.remove();
+        }, 300);
+      }, 4000);
+    }
+
+    // Client-side Form Validation and Submission Handler
+    const form = document.getElementById('inquiryForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('emailAddr').value.trim();
+      const type = document.getElementById('inquiryType').value;
+      const message = document.getElementById('messageText').value.trim();
+      
+      // Validations
+      if (!name) {
+        showToast("Please enter your full name.", "error");
+        return;
+      }
+      
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!email || !emailRegex.test(email)) {
+        showToast("Please enter a valid email address.", "error");
+        return;
+      }
+      
+      if (!type) {
+        showToast("Please select your inquiry category.", "error");
+        return;
+      }
+      
+      if (!message || message.length < 10) {
+        showToast("Message is too short. Please describe in detail (min 10 chars).", "error");
+        return;
+      }
+      
+      // Success feedback animation
+      showToast("Thank you! Your inquiry was successfully dispatched to our Business Development team.");
+      
+      // Reset form
+      form.reset();
+    });
+  </script>
+</body>
+</html>

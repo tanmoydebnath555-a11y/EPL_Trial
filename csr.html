@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSR & Sustainability — Everest Pharmaceuticals Ltd. | Responsibility to Society</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Learn about Everest Pharmaceuticals Ltd. CSR initiatives, healthcare awareness programs, education support for underprivileged students, and environmental sustainability.">
+  <meta name="keywords" content="Corporate Social Responsibility, Everest CSR, pharmaceutical sustainability, free oncology camps, medical scholarship, green cGMP factory">
+  <meta name="author" content="Everest Pharmaceuticals Limited">
+  
+  <!-- Google Fonts for body text fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              lime: '#2bba34',
+              pale: '#b6ffa5',
+              honeydew: '#e3ffe1',
+              dark: '#051817',
+              teal: '#0a3a40',
+              gray: '#f7fdf9',
+              card: '#ffffff'
+            }
+          },
+          fontFamily: {
+            display: ['Neutrifstudio', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Styles, Brand Fonts & Global Transitions -->
+  <style>
+    @font-face {
+        font-family: Neutrifstudio;
+        src: url(https://cdn.prod.website-files.com/6311493bfa7a7cf49cc4e645/631149a88805f4fa7b7fe95c_NeutrifStudio-Bold.woff2) format("woff2");
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+    }
+    
+    :root {
+        --black: black;
+        --lime-green: #2bba34;
+        --pale-green: #b6ffa5;
+        --white: white;
+        --honeydew: #e3ffe1;
+    }
+
+    * {
+        box-sizing: border-box;
+        transition: all 0.25s cubic-bezier(0.12, 0.75, 0.4, 1);
+    }
+
+    body {
+        color: rgb(51, 51, 51);
+        background-color: var(--white);
+        font-family: 'Inter', sans-serif;
+        font-size: 1.125rem;
+        line-height: 1.625rem;
+        margin: 0px;
+    }
+
+    h1, h2, h3, h4, h5, h6, .font-heading {
+        font-family: 'Neutrifstudio', sans-serif;
+        font-weight: 700;
+        color: var(--black);
+    }
+
+    .glass-nav {
+        background-color: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+
+    .glass-card {
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.03);
+    }
+
+    .nav-link {
+        position: relative;
+        padding-bottom: 4px;
+    }
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0%;
+        height: 2px;
+        bottom: 0;
+        left: 0;
+        background-color: var(--lime-green);
+        transition: width 0.25s cubic-bezier(0.12, 0.75, 0.4, 1);
+    }
+    .nav-link:hover::after, .nav-link.active::after {
+        width: 100%;
+    }
+
+    #scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        background-color: var(--lime-green);
+        z-index: 100;
+        width: 0%;
+    }
+
+    /* Modern color filter treatments for gallery blocks */
+    .gallery-overlay {
+        background: linear-gradient(to top, rgba(5, 24, 23, 0.95) 15%, rgba(5, 24, 23, 0.6) 50%, rgba(5, 24, 23, 0.2) 100%);
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden">
+
+  <!-- Scroll Progress -->
+  <div id="scroll-progress"></div>
+
+  <!-- Global Header / Sticky Navigation -->
+  <header class="sticky top-0 z-50 w-full border-b border-gray-100 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="flex items-center gap-3 group">
+        <img src="Everest Logo.png" alt="Everest Pharmaceuticals Ltd." class="h-11 w-auto object-contain">
+        <div class="hidden sm:block border-l border-gray-200 pl-3">
+          <span class="block text-xs font-semibold tracking-[0.2em] text-gray-400 uppercase leading-none font-heading">Vision · Innovation</span>
+          <span class="block text-xs font-semibold tracking-[0.2em] text-brand-lime uppercase leading-none mt-1 font-heading">Generation</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="hidden lg:flex items-center gap-8 font-heading text-sm font-semibold tracking-wide">
+        <a href="index.html" class="nav-link text-gray-700 hover:text-brand-lime">Home</a>
+        <a href="about.html" class="nav-link text-gray-700 hover:text-brand-lime">About Us</a>
+        <a href="portfolio.html" class="nav-link text-gray-700 hover:text-brand-lime">Business & Portfolio</a>
+        <a href="manufacturing.html" class="nav-link text-gray-700 hover:text-brand-lime">Manufacturing & Quality</a>
+        <a href="global-reach.html" class="nav-link text-gray-700 hover:text-brand-lime">Global Reach</a>
+        <a href="csr.html" class="nav-link active text-brand-lime">CSR</a>
+        <a href="contact.html" class="nav-link text-gray-700 hover:text-brand-lime">Contact</a>
+      </nav>
+
+      <!-- Right CTAs -->
+      <div class="hidden md:flex items-center gap-4">
+        <!-- Language Toggle -->
+        <div class="relative group">
+          <button class="flex items-center gap-1.5 text-sm font-semibold text-gray-700 font-heading bg-gray-50 px-3 py-1.5 rounded-full hover:bg-gray-100">
+            <i data-lucide="globe" class="w-4 h-4 text-brand-lime"></i>
+            <span>EN</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-gray-400"></i>
+          </button>
+          <div class="absolute right-0 mt-2 w-32 bg-white border border-gray-100 rounded-2xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 p-2 z-50">
+            <a href="#" class="block px-4 py-2 text-sm font-medium text-brand-lime hover:bg-brand-honeydew rounded-xl font-heading">English</a>
+            <a href="#" class="block px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-xl font-heading">বাংলা</a>
+          </div>
+        </div>
+
+        <!-- Primary CTA -->
+        <a href="contact.html?type=partnership" class="bg-brand-lime text-white px-6 py-2.5 rounded-full font-heading text-sm font-semibold border border-brand-lime hover:bg-transparent hover:text-brand-lime shadow-lg shadow-brand-lime/20 hover:scale-105 active:scale-95 flex items-center gap-2">
+          <span>Partner With Us</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" class="lg:hidden p-2 text-gray-700 hover:text-brand-lime hover:bg-gray-50 rounded-xl focus:outline-none">
+        <i id="menu-icon" data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer Overlay -->
+    <div id="mobile-menu" class="lg:hidden fixed inset-x-0 top-[73px] bg-white border-b border-gray-100 p-6 flex flex-col gap-6 shadow-2xl opacity-0 translate-y-[-10px] pointer-events-none transition-all duration-300 z-40">
+      <nav class="flex flex-col gap-4 font-heading text-lg font-semibold">
+        <a href="index.html" class="text-gray-700 hover:text-brand-lime hover:bg-gray-50 px-4 py-2 rounded-xl">Home</a>
+        <a href="about.html" class="text-gray-700 hover:text-brand-lime hover:bg-gray-50 px-4 py-2 rounded-xl">About Us</a>
+        <a href="portfolio.html" class="text-gray-700 hover:text-brand-lime hover:bg-gray-50 px-4 py-2 rounded-xl">Business & Portfolio</a>
+        <a href="manufacturing.html" class="text-gray-700 hover:text-brand-lime hover:bg-gray-50 px-4 py-2 rounded-xl">Manufacturing & Quality</a>
+        <a href="global-reach.html" class="text-gray-700 hover:text-brand-lime hover:bg-gray-50 px-4 py-2 rounded-xl">Global Reach</a>
+        <a href="csr.html" class="text-brand-lime bg-brand-honeydew px-4 py-2 rounded-xl">CSR</a>
+        <a href="contact.html" class="text-gray-700 hover:text-brand-lime hover:bg-gray-50 px-4 py-2 rounded-xl">Contact</a>
+      </nav>
+      <div class="h-[1px] bg-gray-100 w-full"></div>
+      <div class="flex flex-col gap-3">
+        <a href="contact.html?type=partnership" class="w-full text-center bg-brand-lime text-white py-3.5 rounded-full font-heading font-semibold hover:bg-opacity-90">Partner With Us</a>
+        <div class="flex justify-between items-center px-4 py-2 bg-gray-50 rounded-xl">
+          <span class="text-sm font-semibold text-gray-500 font-heading">Language / ভাষা</span>
+          <div class="flex gap-4 font-heading text-sm font-bold">
+            <a href="#" class="text-brand-lime">EN</a>
+            <a href="#" class="text-gray-400">BN</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Section 6.1 — Page Hero -->
+  <section class="relative bg-brand-gray py-20 border-b border-gray-100 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs font-bold text-gray-400 font-heading uppercase mb-4 tracking-wider">
+        <a href="index.html" class="hover:text-brand-lime">Home</a>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+        <span class="text-brand-lime">CSR & Sustainability</span>
+      </nav>
+
+      <!-- H1 & Sub -->
+      <div class="max-w-3xl flex flex-col gap-4">
+        <h1 class="text-4xl sm:text-5xl md:text-6xl text-gray-900 tracking-tight leading-none">Our Responsibility to Society</h1>
+        <p class="text-base sm:text-lg text-gray-500 leading-relaxed max-w-2xl">
+          Committed ethically to improving the quality of life of our workforce, local communities, and society through sustainable, responsible clinical and social actions.
+        </p>
+      </div>
+
+    </div>
+    
+    <!-- Background glow -->
+    <div class="absolute -right-24 -bottom-24 w-80 h-80 rounded-full bg-brand-honeydew filter blur-3xl opacity-50 z-0"></div>
+  </section>
+
+  <!-- Section 6.2 — CSR Pillars -->
+  <section class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <!-- Title -->
+      <div class="flex flex-col gap-2 mb-16 text-center max-w-2xl mx-auto">
+        <span class="text-brand-lime text-xs font-bold tracking-[0.2em] uppercase font-heading">ETHICAL COMPASS</span>
+        <h2 class="text-3xl md:text-4xl tracking-tight leading-tight">Our Core Sustainability Pillars</h2>
+        <div class="h-1 bg-brand-honeydew w-20 rounded-full mx-auto mt-2">
+          <div class="h-1 bg-brand-lime w-8 rounded-full"></div>
+        </div>
+      </div>
+
+      <!-- Pillars Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Pillar 1 -->
+        <div class="p-8 rounded-3xl bg-brand-gray border border-gray-100 flex flex-col gap-6 hover:shadow-xl hover:border-brand-lime/30 group">
+          <div class="w-12 h-12 rounded-2xl bg-white border border-gray-100 text-brand-lime flex items-center justify-center shadow-sm shrink-0 group-hover:scale-110">
+            <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-xl font-heading text-gray-800 mb-2">Healthcare Awareness</h3>
+            <p class="text-xs sm:text-sm text-gray-500 leading-relaxed">
+              Organizing free oncology and clinical check-up camps, disseminating life-saving detection guides, and funding public health campaigns for rural communities.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pillar 2 -->
+        <div class="p-8 rounded-3xl bg-brand-gray border border-gray-100 flex flex-col gap-6 hover:shadow-xl hover:border-brand-lime/30 group">
+          <div class="w-12 h-12 rounded-2xl bg-white border border-gray-100 text-brand-lime flex items-center justify-center shadow-sm shrink-0 group-hover:scale-110">
+            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-xl font-heading text-gray-800 mb-2">Education Support</h3>
+            <p class="text-xs sm:text-sm text-gray-500 leading-relaxed">
+              Providing financial grants, higher studies scholarships, and educational materials to underprivileged student cohorts pursuing medical and life sciences.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div class="p-8 rounded-3xl bg-brand-gray border border-gray-100 flex flex-col gap-6 hover:shadow-xl hover:border-brand-lime/30 group">
+          <div class="w-12 h-12 rounded-2xl bg-white border border-gray-100 text-brand-lime flex items-center justify-center shadow-sm shrink-0 group-hover:scale-110">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-xl font-heading text-gray-800 mb-2">Workforce Well-being</h3>
+            <p class="text-xs sm:text-sm text-gray-500 leading-relaxed">
+              Ensuring absolute operator containment suites for clinical safety, providing comprehensive health insurance, and maintaining work-life harmony.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pillar 4 -->
+        <div class="p-8 rounded-3xl bg-brand-gray border border-gray-100 flex flex-col gap-6 hover:shadow-xl hover:border-brand-lime/30 group">
+          <div class="w-12 h-12 rounded-2xl bg-white border border-gray-100 text-brand-lime flex items-center justify-center shadow-sm shrink-0 group-hover:scale-110">
+            <i data-lucide="scale" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-xl font-heading text-gray-800 mb-2">Market Ethics & Sincerity</h3>
+            <p class="text-xs sm:text-sm text-gray-500 leading-relaxed">
+              Operating with absolute transparency in pricing structure, driving compassionate patient support programs, and advocating sincere clinical messaging.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pillar 5 -->
+        <div class="p-8 rounded-3xl bg-brand-gray border border-gray-100 flex flex-col gap-6 hover:shadow-xl hover:border-brand-lime/30 group">
+          <div class="w-12 h-12 rounded-2xl bg-white border border-gray-100 text-brand-lime flex items-center justify-center shadow-sm shrink-0 group-hover:scale-110">
+            <i data-lucide="leaf" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-xl font-heading text-gray-800 mb-2">Sustainability Goals</h3>
+            <p class="text-xs sm:text-sm text-gray-500 leading-relaxed">
+              Pledging zero chemical discharges by upgrading our Effluent Treatment Plants (ETP), investing in rooftop solar units, and reducing active plastics.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pillar 6 -->
+        <div class="p-8 rounded-3xl bg-brand-gray border border-gray-100 flex flex-col gap-6 hover:shadow-xl hover:border-brand-lime/30 group">
+          <div class="w-12 h-12 rounded-2xl bg-white border border-gray-100 text-brand-lime flex items-center justify-center shadow-sm shrink-0 group-hover:scale-110">
+            <i data-lucide="handshake" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-xl font-heading text-gray-800 mb-2">Long-Term Responsibility</h3>
+            <p class="text-xs sm:text-sm text-gray-500 leading-relaxed">
+              Direct disaster response partnerships, rural medicine distribution cells, and sustainable community empowerment programs at Narayanganj.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Section 6.3 — CSR Initiatives Showcase / Gallery -->
+  <section class="py-24 bg-brand-gray border-t border-b border-gray-100 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <!-- Title -->
+      <div class="flex flex-col gap-2 mb-16 text-center max-w-2xl mx-auto">
+        <span class="text-brand-lime text-xs font-bold tracking-[0.2em] uppercase font-heading">IMPACT IN ACTION</span>
+        <h2 class="text-3xl md:text-4xl tracking-tight leading-tight">Our Key CSR Initiatives</h2>
+        <div class="h-1 bg-brand-honeydew w-20 rounded-full mx-auto mt-2">
+          <div class="h-1 bg-brand-lime w-8 rounded-full"></div>
+        </div>
+      </div>
+
+      <!-- Masonry-style Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        
+        <!-- Grid Block 1 -->
+        <div class="group relative rounded-3xl overflow-hidden aspect-[4/3] shadow-xl border border-gray-100 select-none bg-brand-teal">
+          <!-- Geometric Vector Art Pattern simulating community relief -->
+          <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <!-- Radial glowing shapes -->
+          <div class="absolute -top-12 -left-12 w-64 h-64 rounded-full bg-brand-lime filter blur-3xl opacity-35"></div>
+          
+          <div class="absolute inset-0 gallery-overlay flex flex-col justify-end p-8 sm:p-10 z-10">
+            <span class="bg-brand-lime text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider w-fit mb-3 font-heading">Healthcare awareness</span>
+            <h3 class="text-2xl text-white font-heading tracking-tight mb-2">Rural Medical Relief Camps</h3>
+            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed opacity-90">
+              Conducting free medical check-ups and diagnostic programs, with a focus on early oncology screening, serving over 5,000 rural residents annually.
+            </p>
+          </div>
+        </div>
+
+        <!-- Grid Block 2 -->
+        <div class="group relative rounded-3xl overflow-hidden aspect-[4/3] shadow-xl border border-gray-100 select-none bg-brand-teal">
+          <div class="absolute inset-0 opacity-10 bg-[linear-gradient(45deg,#ffffff_10%,transparent_10%),linear-gradient(-45deg,#ffffff_10%,transparent_10%)] [background-size:20px_20px]"></div>
+          <div class="absolute -bottom-12 -right-12 w-64 h-64 rounded-full bg-brand-pale filter blur-3xl opacity-35"></div>
+          
+          <div class="absolute inset-0 gallery-overlay flex flex-col justify-end p-8 sm:p-10 z-10">
+            <span class="bg-brand-lime text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider w-fit mb-3 font-heading">Education support</span>
+            <h3 class="text-2xl text-white font-heading tracking-tight mb-2">Everest Academic Excellence Grants</h3>
+            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed opacity-90">
+              Supporting 150+ underprivileged brilliant students with annual scholarships to pursue higher professional studies in chemistry, genetics, and clinical disciplines.
+            </p>
+          </div>
+        </div>
+
+        <!-- Grid Block 3 -->
+        <div class="group relative rounded-3xl overflow-hidden aspect-[4/3] shadow-xl border border-gray-100 select-none bg-brand-teal">
+          <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px]"></div>
+          <div class="absolute -top-12 -right-12 w-64 h-64 rounded-full bg-brand-lime filter blur-3xl opacity-30"></div>
+          
+          <div class="absolute inset-0 gallery-overlay flex flex-col justify-end p-8 sm:p-10 z-10">
+            <span class="bg-brand-lime text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider w-fit mb-3 font-heading">Sustainability</span>
+            <h3 class="text-2xl text-white font-heading tracking-tight mb-2">Kanchpur Green Plant Initiative</h3>
+            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed opacity-90">
+              Planted over 10,000 indigenous trees around our Narayanganj cGMP facility and upgraded our Effluent Water Treatment plant to zero-hazard emission.
+            </p>
+          </div>
+        </div>
+
+        <!-- Grid Block 4 -->
+        <div class="group relative rounded-3xl overflow-hidden aspect-[4/3] shadow-xl border border-gray-100 select-none bg-brand-teal">
+          <div class="absolute inset-0 opacity-10 bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px)] [background-size:40px_40px]"></div>
+          <div class="absolute -bottom-12 -left-12 w-64 h-64 rounded-full bg-brand-pale filter blur-3xl opacity-35"></div>
+          
+          <div class="absolute inset-0 gallery-overlay flex flex-col justify-end p-8 sm:p-10 z-10">
+            <span class="bg-brand-lime text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider w-fit mb-3 font-heading">Workforce well-being</span>
+            <h3 class="text-2xl text-white font-heading tracking-tight mb-2">Workforce Containment Health Audits</h3>
+            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed opacity-90">
+              Continuous microbiological safety drills, comprehensive personal protective suits, and direct monthly clinical diagnostic panels for oncology plant workers.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Global Footer -->
+  <footer class="bg-brand-dark text-white pt-20 pb-10 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-white/10">
+        
+        <!-- Col 1: Brand -->
+        <div class="md:col-span-4 flex flex-col gap-6">
+          <a href="index.html" class="flex items-center gap-3 w-fit">
+            <img src="Everest Logo.png" alt="Everest Pharmaceuticals Ltd." class="h-12 w-auto brightness-0 invert object-contain">
+          </a>
+          <p class="text-gray-400 text-sm leading-relaxed max-w-sm">
+            Clinical generics formulation governed by cGMP quality standards. We serve key specialized segments across domestic and global channels.
+          </p>
+          <div class="flex gap-3">
+            <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 hover:border-brand-lime hover:text-brand-lime flex items-center justify-center hover:scale-110"><i data-lucide="linkedin" class="w-4.5 h-4.5"></i></a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 hover:border-brand-lime hover:text-brand-lime flex items-center justify-center hover:scale-110"><i data-lucide="facebook" class="w-4.5 h-4.5"></i></a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 hover:border-brand-lime hover:text-brand-lime flex items-center justify-center hover:scale-110"><i data-lucide="instagram" class="w-4.5 h-4.5"></i></a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 hover:border-brand-lime hover:text-brand-lime flex items-center justify-center hover:scale-110"><i data-lucide="youtube" class="w-4.5 h-4.5"></i></a>
+          </div>
+        </div>
+
+        <!-- Col 2: Navigation Links -->
+        <div class="md:col-span-3 flex flex-col gap-6">
+          <h4 class="font-heading text-sm font-bold uppercase tracking-widest text-brand-lime">Quick Links</h4>
+          <nav class="flex flex-col gap-3 font-heading text-sm font-medium text-gray-400">
+            <a href="index.html" class="hover:text-white">Home</a>
+            <a href="about.html" class="hover:text-white">About Us</a>
+            <a href="portfolio.html" class="hover:text-white">Business & Portfolio</a>
+            <a href="manufacturing.html" class="hover:text-white">Manufacturing & Quality</a>
+            <a href="global-reach.html" class="hover:text-white">Global Reach</a>
+            <a href="csr.html" class="hover:text-white">CSR & Sustainability</a>
+            <a href="contact.html" class="hover:text-white">Contact Us</a>
+          </nav>
+        </div>
+
+        <!-- Col 3: Contact details -->
+        <div class="md:col-span-5 flex flex-col gap-6 text-sm">
+          <h4 class="font-heading text-sm font-bold uppercase tracking-widest text-brand-lime">Contact Info</h4>
+          
+          <div class="flex flex-col gap-4 text-gray-400">
+            
+            <div class="flex gap-3">
+              <i data-lucide="map-pin" class="w-5 h-5 text-brand-lime shrink-0"></i>
+              <div>
+                <strong class="text-white block text-xs tracking-wider uppercase font-heading">Corporate Office:</strong>
+                <span>Rahman's Regnum Centre (10th & 11th floor), 191/1 Tejgaon C/A, Dhaka-1208, Bangladesh</span>
+              </div>
+            </div>
+
+            <div class="flex gap-3">
+              <i data-lucide="factory" class="w-5 h-5 text-brand-lime shrink-0"></i>
+              <div>
+                <strong class="text-white block text-xs tracking-wider uppercase font-heading">Manufacturing Plant:</strong>
+                <span>BSCIC I/A, Kanchpur, Narayanganj, Bangladesh</span>
+              </div>
+            </div>
+
+            <div class="flex gap-3">
+              <i data-lucide="phone" class="w-5 h-5 text-brand-lime shrink-0"></i>
+              <div>
+                <span class="block">T: +88 02 8878897-98</span>
+                <span class="block">E: export@everestpharmabd.com</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Copyright Bottom bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 font-heading">
+        <span>© 2026 Everest Pharmaceuticals Limited. All rights reserved.</span>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-white">Privacy Policy</a>
+          <a href="#" class="hover:text-white">Terms of Use</a>
+          <a href="#" class="hover:text-white">Site Map</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Script for interactions -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Mobile Hamburger Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+
+    mobileBtn.addEventListener('click', () => {
+      const isClosed = mobileMenu.classList.contains('pointer-events-none');
+      if (isClosed) {
+        mobileMenu.classList.remove('opacity-0', 'translate-y-[-10px]', 'pointer-events-none');
+        menuIcon.setAttribute('data-lucide', 'x');
+      } else {
+        mobileMenu.classList.add('opacity-0', 'translate-y-[-10px]', 'pointer-events-none');
+        menuIcon.setAttribute('data-lucide', 'menu');
+      }
+      lucide.createIcons();
+    });
+
+    // Scroll Progress Indicator
+    window.addEventListener('scroll', () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('scroll-progress').style.width = scrolled + '%';
+    });
+  </script>
+</body>
+</html>

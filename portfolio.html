@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business & Portfolio — Everest Pharmaceuticals Ltd. | Specialized Products</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Explore Everest Pharmaceuticals Ltd. comprehensive oncology, hematology, virology, immunotherapy, and general medicine generics portfolio. Custom filter and detail cards.">
+  <meta name="keywords" content="Everest Portfolio, oncology brands Bangladesh, Olaparib generic, Ponatinib generic, Venetoclax generic, Itopride generic, cGMP generic medicine catalog">
+  <meta name="author" content="Everest Pharmaceuticals Limited">
+  
+  <!-- Google Fonts for body text fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              lime: '#2bba34',
+              pale: '#b6ffa5',
+              honeydew: '#e3ffe1',
+              dark: '#051817',
+              teal: '#0a3a40',
+              gray: '#f7fdf9',
+              card: '#ffffff'
+            }
+          },
+          fontFamily: {
+            display: ['Neutrifstudio', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Styles, Brand Fonts & Global Transitions -->
+  <style>
+    @font-face {
+        font-family: Neutrifstudio;
+        src: url(https://cdn.prod.website-files.com/6311493bfa7a7cf49cc4e645/631149a88805f4fa7b7fe95c_NeutrifStudio-Bold.woff2) format("woff2");
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+    }
+    
+    :root {
+        --black: black;
+        --lime-green: #2bba34;
+        --pale-green: #b6ffa5;
+        --white: white;
+        --honeydew: #e3ffe1;
+    }
+
+    * {
+        box-sizing: border-box;
+        transition: all 0.25s cubic-bezier(0.12, 0.75, 0.4, 1);
+    }
+
+    body {
+        color: rgb(51, 51, 51);
+        background-color: var(--white);
+        font-family: 'Inter', sans-serif;
+        font-size: 1.125rem;
+        line-height: 1.625rem;
+        margin: 0px;
+    }
+
+    h1, h2, h3, h4, h5, h6, .font-heading {
+        font-family: 'Neutrifstudio', sans-serif;
+        font-weight: 700;
+        color: var(--black);
+    }
+
+    .glass-nav {
+        background-color: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+
+    .glass-card {
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.03);
+    }
+
+    .nav-link {
+        position: relative;
+        padding-bottom: 4px;
+    }
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0%;
+        height: 2px;
+        bottom: 0;
+        left: 0;
+        background-color: var(--lime-green);
+        transition: width 0.25s cubic-bezier(0.12, 0.75, 0.4, 1);
+    }
+    .nav-link:hover::after, .nav-link.active::after {
+        width: 100%;
+    }
+
+    #scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        background-color: var(--lime-green);
+        z-index: 100;
+        width: 0%;
+    }
+
+    /* Modal slide up animation */
+    .modal-active {
+        opacity: 1 !important;
+        pointer-events: auto !important;
+    }
+    .modal-content-active {
+        transform: translateY(0) scale(1) !important;
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden">
+
+  <!-- Scroll Progress -->
+  <div id="scroll-progress"></div>
+
+  <!-- Global Header / Sticky Navigation -->
+  <header class="sticky top-0 z-50 w-full border-b border-gray-100 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="flex items-center gap-3 group">
+        <img src="Everest Logo.png" alt="Everest Pharmaceuticals Ltd." class="h-11 w-auto object-contain">
+        <div class="hidden sm:block border-l border-gray-200 pl-3">
+          <span class="block text-xs font-semibold tracking-[0.2em] text-gray-400 uppercase leading-none font-heading">Vision · Innovation</span>
+          <span class="block text-xs font-semibold tracking-[0.2em] text-brand-lime uppercase leading-none mt-1 font-heading">Generation</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="hidden lg:flex items-center gap-8 font-heading text-sm font-semibold tracking-wide">
+        <a href="index.html" class="nav-link text-gray-700 hover:text-brand-lime">Home</a>
+        <a href="about.html" class="nav-link text-gray-700 hover:text-brand-lime">About Us</a>
+        <a href="portfolio.html" class="nav-link active text-brand-lime">Business & Portfolio</a>
+        <a href="manufacturing.html" class="nav-link text-gray-700 hover:text-brand-lime">Manufacturing & Quality</a>
+        <a href="global-reach.html" class="nav-link text-gray-700 hover:text-brand-lime">Global Reach</a>
+        <a href="csr.html" class="nav-link text-gray-700 hover:text-brand-lime">CSR</a>
+        <a href="contact.html" class="nav-link text-gray-700 hover:text-brand-lime">Contact</a>
+      </nav>
+
+      <!-- Right CTAs -->
+      <div class="hidden md:flex items-center gap-4">
+        <!-- Language Toggle -->
+        <div class="relative group">
+          <button class="flex items-center gap-1.5 text-sm font-semibold text-gray-700 font-heading bg-gray-50 px-3 py-1.5 rounded-full hover:bg-gray-100">
+            <i data-lucide="globe" class="w-4 h-4 text-brand-lime"></i>
+            <span>EN</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-gray-400"></i>
+          </button>
+          <div class="absolute right-0 mt-2 w-32 bg-white border border-gray-100 rounded-2xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 p-2 z-50">
+            <a href="#" class="block px-4 py-2 text-sm font-medium text-brand-lime hover:bg-brand-honeydew rounded-xl font-heading">English</a>
+            <a href="#" class="block px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-xl font-heading">বাংলা</a>
+          </div>
+        </div>
+
+        <!-- Primary CTA -->
+        <a href="contact.html?type=partnership" class="bg-brand-lime text-white px-6 py-2.5 rounded-full font-heading text-sm font-semibold border border-brand-lime hover:bg-transparent hover:text-brand-lime shadow-lg shadow-brand-lime/20 hover:scale-105 active:scale-95 flex items-center gap-2">
+          <span>Partner With Us</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" class="lg:hidden p-2 text-gray-700 hover:text-brand-lime hover:bg-gray-50 rounded-xl focus:outline-none">
+        <i id="menu-icon" data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer Overlay -->
+    <div id="mobile-menu" class="lg:hidden fixed inset-x-0 top-[73px] bg-white border-b border-gray-100 p-6 flex flex-col gap-6 shadow-2xl opacity-0 translate-y-[-10px] pointer-events-none transition-all duration-300 z-40">
+      <nav class="flex flex-col gap-4 font-heading text-lg font-semibold">
+        <a href="index.html" class="text-gray-700 hover:text-brand-lime hover:bg-gray-50 px-4 py-2 rounded-xl">Home</a>
+        <a href="about.html" class="text-gray-700 hover:text-brand-lime hover:bg-gray-50 px-4 py-2 rounded-xl">About Us</a>
+        <a href="portfolio.html" class="text-brand-lime bg-brand-honeydew px-4 py-2 rounded-xl">Business & Portfolio</a>
+        <a href="manufacturing.html" class="text-gray-700 hover:text-brand-lime hover:bg-gray-50 px-4 py-2 rounded-xl">Manufacturing & Quality</a>
+        <a href="global-reach.html" class="text-gray-700 hover:text-brand-lime hover:bg-gray-50 px-4 py-2 rounded-xl">Global Reach</a>
+        <a href="csr.html" class="text-gray-700 hover:text-brand-lime hover:bg-gray-50 px-4 py-2 rounded-xl">CSR</a>
+        <a href="contact.html" class="text-gray-700 hover:text-brand-lime hover:bg-gray-50 px-4 py-2 rounded-xl">Contact</a>
+      </nav>
+      <div class="h-[1px] bg-gray-100 w-full"></div>
+      <div class="flex flex-col gap-3">
+        <a href="contact.html?type=partnership" class="w-full text-center bg-brand-lime text-white py-3.5 rounded-full font-heading font-semibold hover:bg-opacity-90">Partner With Us</a>
+        <div class="flex justify-between items-center px-4 py-2 bg-gray-50 rounded-xl">
+          <span class="text-sm font-semibold text-gray-500 font-heading">Language / ভাষা</span>
+          <div class="flex gap-4 font-heading text-sm font-bold">
+            <a href="#" class="text-brand-lime">EN</a>
+            <a href="#" class="text-gray-400">BN</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Section 3.1 — Page Hero -->
+  <section class="relative bg-brand-gray py-20 border-b border-gray-100 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs font-bold text-gray-400 font-heading uppercase mb-4 tracking-wider">
+        <a href="index.html" class="hover:text-brand-lime">Home</a>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+        <span class="text-brand-lime">Business & Portfolio</span>
+      </nav>
+
+      <!-- H1 & Sub -->
+      <div class="max-w-3xl flex flex-col gap-4">
+        <h1 class="text-4xl sm:text-5xl md:text-6xl text-gray-900 tracking-tight leading-none">Our Strategic Portfolio</h1>
+        <p class="text-base sm:text-lg text-gray-500 leading-relaxed max-w-2xl">
+          We manufacture 150+ generics, 240+ presentations across 5 key therapeutic segments, ensuring access to life-saving products.
+        </p>
+      </div>
+
+    </div>
+    
+    <!-- Background glow -->
+    <div class="absolute -right-24 -bottom-24 w-80 h-80 rounded-full bg-brand-honeydew filter blur-3xl opacity-50 z-0"></div>
+  </section>
+
+  <!-- Section 3.2 — Portfolio Overview Stats -->
+  <section class="bg-white py-12 border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-gray-150">
+        
+        <div class="flex flex-col items-center justify-center p-4">
+          <span class="text-4xl font-bold font-heading text-brand-lime tracking-tight">150+</span>
+          <span class="text-xs text-gray-400 uppercase tracking-widest font-heading font-bold mt-2">Generics Formulation</span>
+        </div>
+
+        <div class="flex flex-col items-center justify-center p-4 pt-8 md:pt-4">
+          <span class="text-4xl font-bold font-heading text-brand-lime tracking-tight">240+</span>
+          <span class="text-xs text-gray-400 uppercase tracking-widest font-heading font-bold mt-2">Product Presentations</span>
+        </div>
+
+        <div class="flex flex-col items-center justify-center p-4 pt-8 md:pt-4">
+          <span class="text-4xl font-bold font-heading text-brand-lime tracking-tight">5</span>
+          <span class="text-xs text-gray-400 uppercase tracking-widest font-heading font-bold mt-2">Therapeutic Areas</span>
+        </div>
+
+        <div class="flex flex-col items-center justify-center p-4 pt-8 md:pt-4">
+          <span class="text-4xl font-bold font-heading text-brand-lime tracking-tight">46+</span>
+          <span class="text-xs text-gray-400 uppercase tracking-widest font-heading font-bold mt-2">Registered Export Drugs</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3.3 — Therapeutic Area Filter Tabs -->
+  <section class="py-12 bg-white sticky top-[73px] z-30 shadow-sm border-b border-gray-100 glass-nav">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none font-heading text-sm font-semibold tracking-wide" id="tabs-container">
+        <button onclick="filterCategory('all', this)" class="tab-btn px-6 py-2.5 rounded-full bg-brand-lime text-white shrink-0 hover:scale-105 active:scale-95 shadow-md shadow-brand-lime/10">All Portfolio</button>
+        <button onclick="filterCategory('oncology', this)" class="tab-btn px-6 py-2.5 rounded-full bg-gray-50 border border-gray-100 text-gray-700 shrink-0 hover:bg-gray-100 hover:scale-105 active:scale-95">Oncology</button>
+        <button onclick="filterCategory('hematology', this)" class="tab-btn px-6 py-2.5 rounded-full bg-gray-50 border border-gray-100 text-gray-700 shrink-0 hover:bg-gray-100 hover:scale-105 active:scale-95">Hematology</button>
+        <button onclick="filterCategory('immunotherapy', this)" class="tab-btn px-6 py-2.5 rounded-full bg-gray-50 border border-gray-100 text-gray-700 shrink-0 hover:bg-gray-100 hover:scale-105 active:scale-95">Immunotherapy</button>
+        <button onclick="filterCategory('virology', this)" class="tab-btn px-6 py-2.5 rounded-full bg-gray-50 border border-gray-100 text-gray-700 shrink-0 hover:bg-gray-100 hover:scale-105 active:scale-95">Hepatology & Virology</button>
+        <button onclick="filterCategory('general', this)" class="tab-btn px-6 py-2.5 rounded-full bg-gray-50 border border-gray-100 text-gray-700 shrink-0 hover:bg-gray-100 hover:scale-105 active:scale-95">General Rx</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Catalog Grid -->
+  <section class="py-16 bg-brand-gray min-h-[50vh]">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <!-- Catalog Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        
+        <!-- Left: Product List (8 columns) -->
+        <div class="lg:col-span-8 flex flex-col gap-8">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6" id="product-grid">
+            
+            <!-- Oncology Cards -->
+            <div class="product-card bg-white p-6 rounded-3xl border border-gray-100 hover:border-brand-lime shadow-xl shadow-gray-100/30 flex flex-col justify-between hover:shadow-2xl hover:translate-y-[-4px]" data-category="oncology">
+              <div>
+                <div class="flex justify-between items-center mb-4">
+                  <span class="bg-rose-50 text-rose-500 font-bold text-[10px] tracking-wider uppercase font-heading px-3 py-1 rounded-full">Oncology</span>
+                  <span class="text-xs text-gray-400 font-semibold font-heading">Tablet</span>
+                </div>
+                <h3 class="text-xl font-heading text-gray-800">OLANIB</h3>
+                <p class="text-xs text-brand-lime uppercase tracking-widest font-heading font-bold mt-1">Olaparib 50mg</p>
+                <p class="text-xs text-gray-400 mt-4 leading-relaxed">Indicated for BRCA-mutated advanced ovarian, breast, and pancreatic cancers.</p>
+              </div>
+              <button onclick="openModal('OLANIB', 'Olaparib 50mg', 'Oncology', 'Tablet', 'Indicated for advanced BRCA-mutated ovarian cancer, HER2-negative metastatic breast cancer, and metastatic pancreatic adenocarcinoma. Works as a highly potent PARP inhibitor.', 'BRCA-mutated advanced cancer patients.', 'Take 300mg (six 50mg tablets) orally twice daily as prescribed.')" class="mt-6 bg-brand-honeydew text-brand-lime px-5 py-2.5 rounded-xl font-heading text-xs font-semibold hover:bg-brand-lime hover:text-white flex items-center justify-center gap-1.5">
+                <span>View Prescribing Info</span>
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            <div class="product-card bg-white p-6 rounded-3xl border border-gray-100 hover:border-brand-lime shadow-xl shadow-gray-100/30 flex flex-col justify-between hover:shadow-2xl hover:translate-y-[-4px]" data-category="oncology">
+              <div>
+                <div class="flex justify-between items-center mb-4">
+                  <span class="bg-rose-50 text-rose-500 font-bold text-[10px] tracking-wider uppercase font-heading px-3 py-1 rounded-full">Oncology</span>
+                  <span class="text-xs text-gray-400 font-semibold font-heading">Tablet</span>
+                </div>
+                <h3 class="text-xl font-heading text-gray-800">PONAXEN</h3>
+                <p class="text-xs text-brand-lime uppercase tracking-widest font-heading font-bold mt-1">Ponatinib 15mg & 45mg</p>
+                <p class="text-xs text-gray-400 mt-4 leading-relaxed">Multi-target kinase inhibitor designed for chronic myeloid leukemia.</p>
+              </div>
+              <button onclick="openModal('PONAXEN', 'Ponatinib 15mg & 45mg', 'Oncology', 'Tablet', 'Multi-target kinase inhibitor designed to overcome T315I mutation. Active for Chronic Myeloid Leukemia (CML) and Philadelphia chromosome-positive Acute Lymphoblastic Leukemia (Ph+ ALL).', 'CML and Ph+ ALL resistant patients.', 'Starting dose is 45mg orally once daily, adjusted based on tolerability and molecular response.')" class="mt-6 bg-brand-honeydew text-brand-lime px-5 py-2.5 rounded-xl font-heading text-xs font-semibold hover:bg-brand-lime hover:text-white flex items-center justify-center gap-1.5">
+                <span>View Prescribing Info</span>
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            <div class="product-card bg-white p-6 rounded-3xl border border-gray-100 hover:border-brand-lime shadow-xl shadow-gray-100/30 flex flex-col justify-between hover:shadow-2xl hover:translate-y-[-4px]" data-category="oncology">
+              <div>
+                <div class="flex justify-between items-center mb-4">
+                  <span class="bg-rose-50 text-rose-500 font-bold text-[10px] tracking-wider uppercase font-heading px-3 py-1 rounded-full">Oncology</span>
+                  <span class="text-xs text-gray-400 font-semibold font-heading">Tablet</span>
+                </div>
+                <h3 class="text-xl font-heading text-gray-800">OSIMERT</h3>
+                <p class="text-xs text-brand-lime uppercase tracking-widest font-heading font-bold mt-1">Osimertinib 80mg</p>
+                <p class="text-xs text-gray-400 mt-4 leading-relaxed">EGFR kinase inhibitor indicated for metastatic non-small cell lung cancer.</p>
+              </div>
+              <button onclick="openModal('OSIMERT', 'Osimertinib 80mg', 'Oncology', 'Tablet', 'Third-generation EGFR Tyrosine Kinase Inhibitor (TKI) formulated to inhibit T790M resistance mutations. Indicated for metastatic Non-Small Cell Lung Cancer (NSCLC).', 'NSCLC with EGFR mutations.', 'Take 80mg orally once daily with or without food as directed by oncology specialist.')" class="mt-6 bg-brand-honeydew text-brand-lime px-5 py-2.5 rounded-xl font-heading text-xs font-semibold hover:bg-brand-lime hover:text-white flex items-center justify-center gap-1.5">
+                <span>View Prescribing Info</span>
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            <div class="product-card bg-white p-6 rounded-3xl border border-gray-100 hover:border-brand-lime shadow-xl shadow-gray-100/30 flex flex-col justify-between hover:shadow-2xl hover:translate-y-[-4px]" data-category="oncology">
+              <div>
+                <div class="flex justify-between items-center mb-4">
+                  <span class="bg-rose-50 text-rose-500 font-bold text-[10px] tracking-wider uppercase font-heading px-3 py-1 rounded-full">Oncology</span>
+                  <span class="text-xs text-gray-400 font-semibold font-heading">Capsule</span>
+                </div>
+                <h3 class="text-xl font-heading text-gray-800">ALECNIB</h3>
+                <p class="text-xs text-brand-lime uppercase tracking-widest font-heading font-bold mt-1">Alectinib 150mg</p>
+                <p class="text-xs text-gray-400 mt-4 leading-relaxed">Highly potent ALK inhibitor formulated for ALK-positive lung cancer.</p>
+              </div>
+              <button onclick="openModal('ALECNIB', 'Alectinib 150mg', 'Oncology', 'Capsule', 'Second-generation highly selective ALK tyrosine kinase inhibitor. Indicated for ALK-positive metastatic non-small cell lung cancer.', 'ALK-positive metastatic NSCLC.', '600mg (four 150mg capsules) orally twice daily with food as prescribed.')" class="mt-6 bg-brand-honeydew text-brand-lime px-5 py-2.5 rounded-xl font-heading text-xs font-semibold hover:bg-brand-lime hover:text-white flex items-center justify-center gap-1.5">
+                <span>View Prescribing Info</span>
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            <div class="product-card bg-white p-6 rounded-3xl border border-gray-100 hover:border-brand-lime shadow-xl shadow-gray-100/30 flex flex-col justify-between hover:shadow-2xl hover:translate-y-[-4px]" data-category="oncology">
+              <div>
+                <div class="flex justify-between items-center mb-4">
+                  <span class="bg-rose-50 text-rose-500 font-bold text-[10px] tracking-wider uppercase font-heading px-3 py-1 rounded-full">Oncology</span>
+                  <span class="text-xs text-gray-400 font-semibold font-heading">Capsule</span>
+                </div>
+                <h3 class="text-xl font-heading text-gray-800">LENVAXEN</h3>
+                <p class="text-xs text-brand-lime uppercase tracking-widest font-heading font-bold mt-1">Lenvatinib 4mg & 10mg</p>
+                <p class="text-xs text-gray-400 mt-4 leading-relaxed">Indicated for advanced thyroid, renal, and hepatocellular carcinomas.</p>
+              </div>
+              <button onclick="openModal('LENVAXEN', 'Lenvatinib 4mg & 10mg', 'Oncology', 'Capsule', 'Multi-kinase inhibitor targeting VEGFR1-3, FGFR1-4, PDGFR, RET, and KIT. Indicated for advanced thyroid cancer, renal carcinoma, and liver cancer.', 'Advanced carcinomas.', '24mg orally once daily for thyroid cancer, or adjusted based on specific indication.')" class="mt-6 bg-brand-honeydew text-brand-lime px-5 py-2.5 rounded-xl font-heading text-xs font-semibold hover:bg-brand-lime hover:text-white flex items-center justify-center gap-1.5">
+                <span>View Prescribing Info</span>
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            <div class="product-card bg-white p-6 rounded-3xl border border-gray-100 hover:border-brand-lime shadow-xl shadow-gray-100/30 flex flex-col justify-between hover:shadow-2xl hover:translate-y-[-4px]" data-category="oncology">
+              <div>
+                <div class="flex justify-between items-center mb-4">
+                  <span class="bg-rose-50 text-rose-500 font-bold text-[10px] tracking-wider uppercase font-heading px-3 py-1 rounded-full">Oncology</span>
+                  <span class="text-xs text-gray-400 font-semibold font-heading">Tablet</span>
+                </div>
+                <h3 class="text-xl font-heading text-gray-800">PALBOXEN</h3>
+                <p class="text-xs text-brand-lime uppercase tracking-widest font-heading font-bold mt-1">Palbociclib 125mg</p>
+                <p class="text-xs text-gray-400 mt-4 leading-relaxed">CDK4/6 inhibitor formulated to treat hormone-receptor-positive breast cancers.</p>
+              </div>
+              <button onclick="openModal('PALBOXEN', 'Palbociclib 125mg', 'Oncology', 'Tablet', 'CDK4/6 inhibitor designed to block tumor cellular division. Indicated for HR-positive, HER2-negative advanced breast cancers in combination with endocrine therapy.', 'HR+, HER2- advanced breast cancer.', '125mg orally once daily for 21 consecutive days followed by 7 days off.')" class="mt-6 bg-brand-honeydew text-brand-lime px-5 py-2.5 rounded-xl font-heading text-xs font-semibold hover:bg-brand-lime hover:text-white flex items-center justify-center gap-1.5">
+                <span>View Prescribing Info</span>
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            <!-- Hematology Cards -->
+            <div class="product-card bg-white p-6 rounded-3xl border border-gray-100 hover:border-brand-lime shadow-xl shadow-gray-100/30 flex flex-col justify-between hover:shadow-2xl hover:translate-y-[-4px]" data-category="hematology">
+              <div>
+                <div class="flex justify-between items-center mb-4">
+                  <span class="bg-red-50 text-red-500 font-bold text-[10px] tracking-wider uppercase font-heading px-3 py-1 rounded-full">Hematology</span>
+                  <span class="text-xs text-gray-400 font-semibold font-heading">Tablet</span>
+                </div>
+                <h3 class="text-xl font-heading text-gray-800">VENTOXEN</h3>
+                <p class="text-xs text-brand-lime uppercase tracking-widest font-heading font-bold mt-1">Venetoclax 10mg & 100mg</p>
+                <p class="text-xs text-gray-400 mt-4 leading-relaxed">BCL-2 inhibitor indicated for chronic lymphocytic leukemia.</p>
+              </div>
+              <button onclick="openModal('VENTOXEN', 'Venetoclax 10mg & 100mg', 'Hematology', 'Tablet', 'Highly selective small molecule inhibitor of B-cell lymphoma-2 (BCL-2) protein. Indicated for Chronic Lymphocytic Leukemia (CLL) or Small Lymphocytic Lymphoma (SLL).', 'CLL and SLL patients.', 'Requires 5-week oral dose ramp-up starting from 20mg daily up to 400mg daily.')" class="mt-6 bg-brand-honeydew text-brand-lime px-5 py-2.5 rounded-xl font-heading text-xs font-semibold hover:bg-brand-lime hover:text-white flex items-center justify-center gap-1.5">
+                <span>View Prescribing Info</span>
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            <div class="product-card bg-white p-6 rounded-3xl border border-gray-100 hover:border-brand-lime shadow-xl shadow-gray-100/30 flex flex-col justify-between hover:shadow-2xl hover:translate-y-[-4px]" data-category="hematology">
+              <div>
+                <div class="flex justify-between items-center mb-4">
+                  <span class="bg-red-50 text-red-500 font-bold text-[10px] tracking-wider uppercase font-heading px-3 py-1 rounded-full">Hematology</span>
+                  <span class="text-xs text-gray-400 font-semibold font-heading">Capsule</span>
+                </div>
+                <h3 class="text-xl font-heading text-gray-800">IBRUXEN</h3>
+                <p class="text-xs text-brand-lime uppercase tracking-widest font-heading font-bold mt-1">Ibrutinib 140mg</p>
+                <p class="text-xs text-gray-400 mt-4 leading-relaxed">Highly potent BTK inhibitor indicated for lymphocytic lymphomas.</p>
+              </div>
+              <button onclick="openModal('IBRUXEN', 'Ibrutinib 140mg', 'Hematology', 'Capsule', 'Brutons Tyrosine Kinase (BTK) inhibitor designed to disrupt B-cell signaling. Indicated for Mantle Cell Lymphoma (MCL) and CLL.', 'MCL and CLL patients.', '420mg or 560mg orally once daily with a glass of water as prescribed.')" class="mt-6 bg-brand-honeydew text-brand-lime px-5 py-2.5 rounded-xl font-heading text-xs font-semibold hover:bg-brand-lime hover:text-white flex items-center justify-center gap-1.5">
+                <span>View Prescribing Info</span>
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            <!-- Immunotherapy Cards (Mocked based on description) -->
+            <div class="product-card bg-white p-6 rounded-3xl border border-gray-100 hover:border-brand-lime shadow-xl shadow-gray-100/30 flex flex-col justify-between hover:shadow-2xl hover:translate-y-[-4px]" data-category="immunotherapy">
+              <div>
+                <div class="flex justify-between items-center mb-4">
+                  <span class="bg-blue-50 text-blue-500 font-bold text-[10px] tracking-wider uppercase font-heading px-3 py-1 rounded-full">Immunotherapy</span>
+                  <span class="text-xs text-gray-400 font-semibold font-heading">Prefilled Syringe</span>
+                </div>
+                <h3 class="text-xl font-heading text-gray-800">EVERMUB</h3>
+                <p class="text-xs text-brand-lime uppercase tracking-widest font-heading font-bold mt-1">Adalimumab 40mg</p>
+                <p class="text-xs text-gray-400 mt-4 leading-relaxed">TNF-inhibitor generic targeting severe immunological inflammatory disorders.</p>
+              </div>
+              <button onclick="openModal('EVERMUB', 'Adalimumab 40mg', 'Immunotherapy', 'Prefilled Syringe', 'Anti-TNF monoclonal antibody formulation formulated to block systemic inflammatory cascades. Indicated for Rheumatoid Arthritis and severe psoriasis.', 'Immunological disorder patients.', 'Subcutaneous injection as directed by rheumatology specialist.')" class="mt-6 bg-brand-honeydew text-brand-lime px-5 py-2.5 rounded-xl font-heading text-xs font-semibold hover:bg-brand-lime hover:text-white flex items-center justify-center gap-1.5">
+                <span>View Prescribing Info</span>
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            <!-- Virology Cards -->
+            <div class="product-card bg-white p-6 rounded-3xl border border-gray-100 hover:border-brand-lime shadow-xl shadow-gray-100/30 flex flex-col justify-between hover:shadow-2xl hover:translate-y-[-4px]" data-category="virology">
+              <div>
+                <div class="flex justify-between items-center mb-4">
+                  <span class="bg-amber-50 text-amber-500 font-bold text-[10px] tracking-wider uppercase font-heading px-3 py-1 rounded-full">Virology</span>
+                  <span class="text-xs text-gray-400 font-semibold font-heading">Tablet</span>
+                </div>
+                <h3 class="text-xl font-heading text-gray-800">RESILIVA</h3>
+                <p class="text-xs text-brand-lime uppercase tracking-widest font-heading font-bold mt-1">Sofosbuvir 400mg + Velpatasvir 100mg</p>
+                <p class="text-xs text-gray-400 mt-4 leading-relaxed">Direct-acting antiviral combination targeting chronic Hepatitis C infection.</p>
+              </div>
+              <button onclick="openModal('RESILIVA', 'Sofosbuvir 400mg + Velpatasvir 100mg', 'Hepatology / Virology', 'Tablet', 'Indicated for the treatment of chronic hepatitis C virus (HCV) genotype 1-6 infection in adults, serving as a direct-acting antiviral combination.', 'Chronic Hepatitis C patients.', 'One tablet (400mg/100mg) orally once daily for 12 weeks as directed.')" class="mt-6 bg-brand-honeydew text-brand-lime px-5 py-2.5 rounded-xl font-heading text-xs font-semibold hover:bg-brand-lime hover:text-white flex items-center justify-center gap-1.5">
+                <span>View Prescribing Info</span>
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            <!-- General Rx Cards -->
+            <div class="product-card bg-white p-6 rounded-3xl border border-gray-100 hover:border-brand-lime shadow-xl shadow-gray-100/30 flex flex-col justify-between hover:shadow-2xl hover:translate-y-[-4px]" data-category="general">
+              <div>
+                <div class="flex justify-between items-center mb-4">
+                  <span class="bg-brand-honeydew text-brand-lime font-bold text-[10px] tracking-wider uppercase font-heading px-3 py-1 rounded-full">General Rx</span>
+                  <span class="text-xs text-gray-400 font-semibold font-heading">Tablet</span>
+                </div>
+                <h3 class="text-xl font-heading text-gray-800">ITOKINE</h3>
+                <p class="text-xs text-brand-lime uppercase tracking-widest font-heading font-bold mt-1">Itopride HCl 50mg</p>
+                <p class="text-xs text-gray-400 mt-4 leading-relaxed">Prokinetic agent formulated for functional dyspepsia and gastrointestinal control.</p>
+              </div>
+              <button onclick="openModal('ITOKINE', 'Itopride HCl 50mg', 'General Rx', 'Tablet', 'Prokinetic agent that increases acetylcholine concentration by inhibiting acetylcholinesterase. Indicated for functional dyspepsia.', 'Functional dyspepsia patients.', '50mg orally three times daily before meals as directed.')" class="mt-6 bg-brand-honeydew text-brand-lime px-5 py-2.5 rounded-xl font-heading text-xs font-semibold hover:bg-brand-lime hover:text-white flex items-center justify-center gap-1.5">
+                <span>View Prescribing Info</span>
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            <div class="product-card bg-white p-6 rounded-3xl border border-gray-100 hover:border-brand-lime shadow-xl shadow-gray-100/30 flex flex-col justify-between hover:shadow-2xl hover:translate-y-[-4px]" data-category="general">
+              <div>
+                <div class="flex justify-between items-center mb-4">
+                  <span class="bg-brand-honeydew text-brand-lime font-bold text-[10px] tracking-wider uppercase font-heading px-3 py-1 rounded-full">General Rx</span>
+                  <span class="text-xs text-gray-400 font-semibold font-heading">Tablet</span>
+                </div>
+                <h3 class="text-xl font-heading text-gray-800">UPAJAK</h3>
+                <p class="text-xs text-brand-lime uppercase tracking-widest font-heading font-bold mt-1">Upadacitinib 15mg</p>
+                <p class="text-xs text-gray-400 mt-4 leading-relaxed">JAK inhibitor generic formulated for moderate-to-severe active arthritis.</p>
+              </div>
+              <button onclick="openModal('UPAJAK', 'Upadacitinib 15mg', 'General Rx', 'Tablet', 'Selective Janus Kinase 1 (JAK1) inhibitor formulated to manage inflammatory autoimmune arthritic conditions.', 'Rheumatoid arthritis patients.', '15mg orally once daily as prescribed by clinical specialist.')" class="mt-6 bg-brand-honeydew text-brand-lime px-5 py-2.5 rounded-xl font-heading text-xs font-semibold hover:bg-brand-lime hover:text-white flex items-center justify-center gap-1.5">
+                <span>View Prescribing Info</span>
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Right: Sidebar Info (4 columns) -->
+        <div class="lg:col-span-4 flex flex-col gap-8">
+          
+          <!-- SBU Highlights -->
+          <div class="p-8 rounded-3xl bg-brand-dark text-white border border-white/5 flex flex-col gap-6 shadow-2xl">
+            <span class="text-brand-lime text-xs font-bold tracking-[0.2em] uppercase font-heading">BUSINESS ECOSYSTEM</span>
+            <h3 class="text-2xl text-white tracking-tight leading-snug">Beyond Core Pharmaceuticals</h3>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              We leverage an integrated agricultural and livestock ecosystem to extend medical food supplements and crop protective solutions.
+            </p>
+            <div class="flex flex-col gap-3 text-xs font-bold font-heading">
+              <a href="about.html#sbu" class="flex justify-between items-center bg-white/5 border border-white/10 hover:border-brand-lime p-4 rounded-2xl">
+                <span>EVEREST AGROGENICS LTD.</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-brand-lime"></i>
+              </a>
+              <a href="about.html#sbu" class="flex justify-between items-center bg-white/5 border border-white/10 hover:border-brand-lime p-4 rounded-2xl">
+                <span>EVEREST AGRI FRUTICULTURE</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-brand-lime"></i>
+              </a>
+              <a href="about.html#sbu" class="flex justify-between items-center bg-white/5 border border-white/10 hover:border-brand-lime p-4 rounded-2xl">
+                <span>EVEREST NEUTRIGENICS LTD.</span>
+                <span class="text-[9px] text-white bg-brand-lime px-2 py-0.5 rounded-full leading-none">Soon</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Sales Force Strengths -->
+          <div class="p-8 rounded-3xl bg-white border border-gray-100 shadow-xl shadow-gray-100/30 flex flex-col gap-6">
+            <span class="text-brand-lime text-xs font-bold tracking-[0.2em] uppercase font-heading">SALES POWER</span>
+            <h3 class="text-2xl tracking-tight leading-snug">Distribution & Sales Team Strength</h3>
+            
+            <div class="flex flex-col gap-4">
+              <!-- General team stats -->
+              <div class="p-4 bg-brand-gray border border-gray-50 rounded-2xl">
+                <div class="flex justify-between items-baseline mb-2">
+                  <h4 class="text-sm font-semibold tracking-wide uppercase font-heading text-gray-800">General Rx Team</h4>
+                  <span class="text-sm font-bold text-brand-lime font-heading">1,500 Professionals</span>
+                </div>
+                <div class="flex flex-col gap-1 text-xs text-gray-500 font-semibold font-heading">
+                  <div class="flex justify-between"><span>Medical Reps:</span><span>1,250</span></div>
+                  <div class="flex justify-between"><span>First-Line Managers:</span><span>250</span></div>
+                  <div class="flex justify-between"><span>Second-Line Managers:</span><span>35</span></div>
+                </div>
+              </div>
+
+              <!-- Specialized team stats -->
+              <div class="p-4 bg-brand-gray border border-gray-50 rounded-2xl">
+                <div class="flex justify-between items-baseline mb-2">
+                  <h4 class="text-sm font-semibold tracking-wide uppercase font-heading text-gray-800">Specialized Team</h4>
+                  <span class="text-sm font-bold text-brand-lime font-heading">200 Professionals</span>
+                </div>
+                <div class="flex flex-col gap-1 text-xs text-gray-500 font-semibold font-heading">
+                  <div class="flex justify-between"><span>Oncology Team:</span><span>50 Specialists</span></div>
+                  <div class="flex justify-between"><span>Virology Team:</span><span>80 Specialists</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Interactive Detail Modal Backdrop -->
+  <div id="product-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-6 opacity-0 pointer-events-none transition-all duration-300">
+    <!-- Modal Card -->
+    <div class="bg-white max-w-2xl w-full rounded-3xl border border-gray-100 overflow-hidden shadow-2xl transform translate-y-8 scale-95 transition-all duration-300" id="modal-container">
+      
+      <!-- Top header with color category bar -->
+      <div class="h-2 bg-brand-lime w-full"></div>
+      
+      <div class="p-8 flex flex-col gap-6 relative">
+        <button onclick="closeModal()" class="absolute top-6 right-6 p-2 text-gray-400 hover:text-brand-lime hover:bg-gray-50 rounded-full">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+
+        <div class="flex flex-col gap-1">
+          <span class="text-brand-lime text-xs font-bold tracking-[0.2em] uppercase font-heading" id="modal-category">ONCOLOGY</span>
+          <h3 class="text-3xl font-heading text-gray-800" id="modal-title">OLANIB</h3>
+          <p class="text-sm font-semibold text-gray-400 mt-1" id="modal-generic">Olaparib 50mg</p>
+        </div>
+
+        <div class="h-[1px] bg-gray-100 w-full"></div>
+
+        <div class="flex flex-col gap-4 text-sm">
+          <div>
+            <strong class="text-gray-800 block uppercase font-heading text-xs tracking-wider mb-1">Presentation Form:</strong>
+            <span id="modal-form" class="text-gray-600 bg-gray-50 px-3 py-1.5 rounded-lg border border-gray-100 font-heading font-semibold">Tablet</span>
+          </div>
+
+          <div>
+            <strong class="text-gray-800 block uppercase font-heading text-xs tracking-wider mb-1">Clinical Indications:</strong>
+            <p id="modal-indications" class="text-gray-600 leading-relaxed">Indicated for advanced BRCA-mutated ovarian cancer, breast cancer, and pancreatic cancers.</p>
+          </div>
+
+          <div>
+            <strong class="text-gray-800 block uppercase font-heading text-xs tracking-wider mb-1">Regulatory Target:</strong>
+            <p id="modal-target" class="text-gray-600 leading-relaxed">Prescribing oncologist specialists and advanced clinical sectors.</p>
+          </div>
+
+          <div>
+            <strong class="text-gray-800 block uppercase font-heading text-xs tracking-wider mb-1">Standard Dosage (Reference):</strong>
+            <p id="modal-dosage" class="text-gray-600 leading-relaxed font-mono bg-brand-gray p-3.5 rounded-xl border border-gray-100">Take 300mg orally twice daily as prescribed.</p>
+          </div>
+        </div>
+
+        <div class="h-[1px] bg-gray-100 w-full"></div>
+
+        <div class="flex items-center gap-3 bg-brand-honeydew border border-brand-lime/10 p-4 rounded-2xl text-xs text-brand-lime font-heading">
+          <i data-lucide="info" class="w-5 h-5 shrink-0"></i>
+          <span>Notice: The above generic profile serves as clinical reference. Actual prescription requires physician directive.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Footer -->
+  <footer class="bg-brand-dark text-white pt-20 pb-10 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-white/10">
+        
+        <!-- Col 1: Brand -->
+        <div class="md:col-span-4 flex flex-col gap-6">
+          <a href="index.html" class="flex items-center gap-3 w-fit">
+            <img src="Everest Logo.png" alt="Everest Pharmaceuticals Ltd." class="h-12 w-auto brightness-0 invert object-contain">
+          </a>
+          <p class="text-gray-400 text-sm leading-relaxed max-w-sm">
+            Clinical generics formulation governed by cGMP quality standards. We serve key specialized segments across domestic and global channels.
+          </p>
+          <div class="flex gap-3">
+            <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 hover:border-brand-lime hover:text-brand-lime flex items-center justify-center hover:scale-110"><i data-lucide="linkedin" class="w-4.5 h-4.5"></i></a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 hover:border-brand-lime hover:text-brand-lime flex items-center justify-center hover:scale-110"><i data-lucide="facebook" class="w-4.5 h-4.5"></i></a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 hover:border-brand-lime hover:text-brand-lime flex items-center justify-center hover:scale-110"><i data-lucide="instagram" class="w-4.5 h-4.5"></i></a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 hover:border-brand-lime hover:text-brand-lime flex items-center justify-center hover:scale-110"><i data-lucide="youtube" class="w-4.5 h-4.5"></i></a>
+          </div>
+        </div>
+
+        <!-- Col 2: Navigation Links -->
+        <div class="md:col-span-3 flex flex-col gap-6">
+          <h4 class="font-heading text-sm font-bold uppercase tracking-widest text-brand-lime">Quick Links</h4>
+          <nav class="flex flex-col gap-3 font-heading text-sm font-medium text-gray-400">
+            <a href="index.html" class="hover:text-white">Home</a>
+            <a href="about.html" class="hover:text-white">About Us</a>
+            <a href="portfolio.html" class="hover:text-white">Business & Portfolio</a>
+            <a href="manufacturing.html" class="hover:text-white">Manufacturing & Quality</a>
+            <a href="global-reach.html" class="hover:text-white">Global Reach</a>
+            <a href="csr.html" class="hover:text-white">CSR & Sustainability</a>
+            <a href="contact.html" class="hover:text-white">Contact Us</a>
+          </nav>
+        </div>
+
+        <!-- Col 3: Contact details -->
+        <div class="md:col-span-5 flex flex-col gap-6 text-sm">
+          <h4 class="font-heading text-sm font-bold uppercase tracking-widest text-brand-lime">Contact Info</h4>
+          
+          <div class="flex flex-col gap-4 text-gray-400">
+            
+            <div class="flex gap-3">
+              <i data-lucide="map-pin" class="w-5 h-5 text-brand-lime shrink-0"></i>
+              <div>
+                <strong class="text-white block text-xs tracking-wider uppercase font-heading">Corporate Office:</strong>
+                <span>Rahman's Regnum Centre (10th & 11th floor), 191/1 Tejgaon C/A, Dhaka-1208, Bangladesh</span>
+              </div>
+            </div>
+
+            <div class="flex gap-3">
+              <i data-lucide="factory" class="w-5 h-5 text-brand-lime shrink-0"></i>
+              <div>
+                <strong class="text-white block text-xs tracking-wider uppercase font-heading">Manufacturing Plant:</strong>
+                <span>BSCIC I/A, Kanchpur, Narayanganj, Bangladesh</span>
+              </div>
+            </div>
+
+            <div class="flex gap-3">
+              <i data-lucide="phone" class="w-5 h-5 text-brand-lime shrink-0"></i>
+              <div>
+                <span class="block">T: +88 02 8878897-98</span>
+                <span class="block">E: export@everestpharmabd.com</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Copyright Bottom bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 font-heading">
+        <span>© 2026 Everest Pharmaceuticals Limited. All rights reserved.</span>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-white">Privacy Policy</a>
+          <a href="#" class="hover:text-white">Terms of Use</a>
+          <a href="#" class="hover:text-white">Site Map</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Script for portfolio filters & modals -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Mobile Hamburger Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+
+    mobileBtn.addEventListener('click', () => {
+      const isClosed = mobileMenu.classList.contains('pointer-events-none');
+      if (isClosed) {
+        mobileMenu.classList.remove('opacity-0', 'translate-y-[-10px]', 'pointer-events-none');
+        menuIcon.setAttribute('data-lucide', 'x');
+      } else {
+        mobileMenu.classList.add('opacity-0', 'translate-y-[-10px]', 'pointer-events-none');
+        menuIcon.setAttribute('data-lucide', 'menu');
+      }
+      lucide.createIcons();
+    });
+
+    // Scroll Progress Indicator
+    window.addEventListener('scroll', () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('scroll-progress').style.width = scrolled + '%';
+    });
+
+    // Filter Products by Category
+    const filterCategory = (category, btn) => {
+      // Toggle tab active colors
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(b => {
+        b.classList.remove('bg-brand-lime', 'text-white', 'shadow-md', 'shadow-brand-lime/10');
+        b.classList.add('bg-gray-50', 'border', 'border-gray-100', 'text-gray-700');
+      });
+      btn.classList.remove('bg-gray-50', 'border', 'border-gray-100', 'text-gray-700');
+      btn.classList.add('bg-brand-lime', 'text-white', 'shadow-md', 'shadow-brand-lime/10');
+
+      // Filter product cards
+      const cards = document.querySelectorAll('.product-card');
+      cards.forEach(card => {
+        const cat = card.getAttribute('data-category');
+        if (category === 'all' || cat === category) {
+          card.style.display = 'flex';
+          card.style.opacity = '1';
+          card.style.transform = 'scale(1)';
+        } else {
+          card.style.display = 'none';
+          card.style.opacity = '0';
+          card.style.transform = 'scale(0.95)';
+        }
+      });
+    };
+
+    // Parse focus filter from URL
+    window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const focus = params.get('focus');
+      if (focus) {
+        const targetBtn = Array.from(document.querySelectorAll('.tab-btn')).find(b => b.textContent.toLowerCase().includes(focus.toLowerCase()) || (focus === 'virology' && b.textContent.toLowerCase().includes('virology')));
+        if (targetBtn) {
+          targetBtn.click();
+        }
+      }
+    });
+
+    // Interactive Prescribing Modal controls
+    const modal = document.getElementById('product-modal');
+    const modalContainer = document.getElementById('modal-container');
+
+    const openModal = (title, generic, category, form, indications, target, dosage) => {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-generic').textContent = generic;
+      document.getElementById('modal-category').textContent = category;
+      document.getElementById('modal-form').textContent = form;
+      document.getElementById('modal-indications').textContent = indications;
+      document.getElementById('modal-target').textContent = target;
+      document.getElementById('modal-dosage').textContent = dosage;
+
+      // Activate modal animations
+      modal.classList.add('modal-active');
+      setTimeout(() => {
+        modalContainer.classList.add('modal-content-active');
+      }, 50);
+    };
+
+    const closeModal = () => {
+      modalContainer.classList.remove('modal-content-active');
+      setTimeout(() => {
+        modal.classList.remove('modal-active');
+      }, 250);
+    };
+
+    // Close on click outside modal card
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>

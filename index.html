@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Everest Pharmaceuticals Ltd. — Vision · Innovation · Generation</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Making life-saving pharmaceuticals accessible and affordable. Everest Pharmaceuticals Ltd. is a leading oncology, specialty, and general medicine manufacturer in Bangladesh.">
+  <meta name="keywords" content="Everest Pharmaceuticals, Oncology Bangladesh, Life-saving medicines, cGMP manufacturing, generic pharmaceuticals, Bangladesh export pharma">
+  <meta name="author" content="Everest Pharmaceuticals Limited">
+  
+  <!-- Google Fonts for body text fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              lime: '#2bba34',
+              pale: '#b6ffa5',
+              honeydew: '#e3ffe1',
+              dark: '#051817',
+              teal: '#0a3a40',
+              gray: '#f7fdf9',
+              card: '#ffffff'
+            }
+          },
+          fontFamily: {
+            display: ['Neutrifstudio', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Styles, Brand Fonts & Global Transitions -->
+  <style>
+    @font-face {
+        font-family: Neutrifstudio;
+        src: url(https://cdn.prod.website-files.com/6311493bfa7a7cf49cc4e645/631149a88805f4fa7b7fe95c_NeutrifStudio-Bold.woff2) format("woff2");
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+    }
+    
+    :root {
+        --black: black;
+        --lime-green: #2bba34;
+        --pale-green: #b6ffa5;
+        --white: white;
+        --honeydew: #e3ffe1;
+    }
+
+    * {
+        box-sizing: border-box;
+        transition: all 0.25s cubic-bezier(0.12, 0.75, 0.4, 1);
+    }
+
+    body {
+        color: rgb(51, 51, 51);
+        background-color: var(--white);
+        font-family: 'Inter', sans-serif;
+        font-size: 1.125rem;
+        line-height: 1.625rem;
+        margin: 0px;
+    }
+
+    h1, h2, h3, h4, h5, h6, .font-heading {
+        font-family: 'Neutrifstudio', sans-serif;
+        font-weight: 700;
+        color: var(--black);
+    }
+
+    /* Floating navigation blur styling */
+    .glass-nav {
+        background-color: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* Glassmorphism custom card depth */
+    .glass-card {
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.03);
+    }
+
+    /* Active nav links */
+    .nav-link {
+        position: relative;
+        padding-bottom: 4px;
+    }
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0%;
+        height: 2px;
+        bottom: 0;
+        left: 0;
+        background-color: var(--lime-green);
+        transition: width 0.25s cubic-bezier(0.12, 0.75, 0.4, 1);
+    }
+    .nav-link:hover::after, .nav-link.active::after {
+        width: 100%;
+    }
+
+    /* Scroll progress indicator */
+    #scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        background-color: var(--lime-green);
+        z-index: 100;
+        width: 0%;
+    }
+
+    /* Hero Carousel Styles */
+    .hero-carousel-container {
+        position: relative;
+        height: 92vh;
+        min-height: 620px;
+        width: 100%;
+        overflow: hidden;
+        background-color: var(--brand-dark);
+    }
+    
+    .hero-slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        z-index: 0;
+    }
+    
+    .hero-slide.active {
+        opacity: 1;
+        pointer-events: auto;
+        z-index: 10;
+    }
+    
+    .hero-slide-bg {
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center;
+        transition: transform 7s cubic-bezier(0.1, 0, 0.3, 1) !important;
+        transform: scale(1.0);
+    }
+    
+    .hero-slide.active .hero-slide-bg {
+        transform: scale(1.08);
+    }
+    
+    /* Premium Staggered Content Reveal Animations */
+    .hero-animate-el {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.8s cubic-bezier(0.12, 0.75, 0.4, 1) !important, 
+                    transform 0.8s cubic-bezier(0.12, 0.75, 0.4, 1) !important;
+    }
+    
+    .hero-slide.active .hero-animate-el {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    .hero-slide.active .hero-delay-1 {
+        transition-delay: 200ms !important;
+    }
+    
+    .hero-slide.active .hero-delay-2 {
+        transition-delay: 350ms !important;
+    }
+    
+    .hero-slide.active .hero-delay-3 {
+        transition-delay: 500ms !important;
+    }
+    
+    .hero-slide.active .hero-delay-4 {
+        transition-delay: 650ms !important;
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden">
+
+  <!-- Scroll Progress -->
+  <div id="scroll-progress"></div>
+
+  <!-- Global Header / Sticky Navigation -->
+  <header class="sticky top-0 z-50 w-full border-b border-gray-100 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="flex items-center gap-3 group">
+        <img src="Everest Logo.png" alt="Everest Pharmaceuticals Ltd." class="h-11 w-auto object-contain">
+        <div class="hidden sm:block border-l border-gray-200 pl-3">
+          <span class="block text-xs font-semibold tracking-[0.2em] text-gray-400 uppercase leading-none font-heading">Vision · Innovation</span>
+          <span class="block text-xs font-semibold tracking-[0.2em] text-brand-lime uppercase leading-none mt-1 font-heading">Generation</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="hidden lg:flex items-center gap-8 font-heading text-sm font-semibold tracking-wide">
+        <a href="index.html" class="nav-link active text-brand-lime">Home</a>
+        <a href="about.html" class="nav-link text-gray-700 hover:text-brand-lime">About Us</a>
+        <a href="portfolio.html" class="nav-link text-gray-700 hover:text-brand-lime">Business & Portfolio</a>
+        <a href="manufacturing.html" class="nav-link text-gray-700 hover:text-brand-lime">Manufacturing & Quality</a>
+        <a href="global-reach.html" class="nav-link text-gray-700 hover:text-brand-lime">Global Reach</a>
+        <a href="csr.html" class="nav-link text-gray-700 hover:text-brand-lime">CSR</a>
+        <a href="contact.html" class="nav-link text-gray-700 hover:text-brand-lime">Contact</a>
+      </nav>
+
+      <!-- Right CTAs -->
+      <div class="hidden md:flex items-center gap-4">
+        <!-- Language Toggle -->
+        <div class="relative group">
+          <button class="flex items-center gap-1.5 text-sm font-semibold text-gray-700 font-heading bg-gray-50 px-3 py-1.5 rounded-full hover:bg-gray-100">
+            <i data-lucide="globe" class="w-4 h-4 text-brand-lime"></i>
+            <span>EN</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-gray-400"></i>
+          </button>
+          <div class="absolute right-0 mt-2 w-32 bg-white border border-gray-100 rounded-2xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 p-2 z-50">
+            <a href="#" class="block px-4 py-2 text-sm font-medium text-brand-lime hover:bg-brand-honeydew rounded-xl font-heading">English</a>
+            <a href="#" class="block px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-xl font-heading">বাংলা</a>
+          </div>
+        </div>
+
+        <!-- Primary CTA -->
+        <a href="contact.html?type=partnership" class="bg-brand-lime text-white px-6 py-2.5 rounded-full font-heading text-sm font-semibold border border-brand-lime hover:bg-transparent hover:text-brand-lime shadow-lg shadow-brand-lime/20 hover:scale-105 active:scale-95 flex items-center gap-2">
+          <span>Partner With Us</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" class="lg:hidden p-2 text-gray-700 hover:text-brand-lime hover:bg-gray-50 rounded-xl focus:outline-none">
+        <i id="menu-icon" data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer Overlay -->
+    <div id="mobile-menu" class="lg:hidden fixed inset-x-0 top-[73px] bg-white border-b border-gray-100 p-6 flex flex-col gap-6 shadow-2xl opacity-0 translate-y-[-10px] pointer-events-none transition-all duration-300 z-40">
+      <nav class="flex flex-col gap-4 font-heading text-lg font-semibold">
+        <a href="index.html" class="text-brand-lime bg-brand-honeydew px-4 py-2 rounded-xl">Home</a>
+        <a href="about.html" class="text-gray-700 hover:text-brand-lime hover:bg-gray-50 px-4 py-2 rounded-xl">About Us</a>
+        <a href="portfolio.html" class="text-gray-700 hover:text-brand-lime hover:bg-gray-50 px-4 py-2 rounded-xl">Business & Portfolio</a>
+        <a href="manufacturing.html" class="text-gray-700 hover:text-brand-lime hover:bg-gray-50 px-4 py-2 rounded-xl">Manufacturing & Quality</a>
+        <a href="global-reach.html" class="text-gray-700 hover:text-brand-lime hover:bg-gray-50 px-4 py-2 rounded-xl">Global Reach</a>
+        <a href="csr.html" class="text-gray-700 hover:text-brand-lime hover:bg-gray-50 px-4 py-2 rounded-xl">CSR</a>
+        <a href="contact.html" class="text-gray-700 hover:text-brand-lime hover:bg-gray-50 px-4 py-2 rounded-xl">Contact</a>
+      </nav>
+      <div class="h-[1px] bg-gray-100 w-full"></div>
+      <div class="flex flex-col gap-3">
+        <a href="contact.html?type=partnership" class="w-full text-center bg-brand-lime text-white py-3.5 rounded-full font-heading font-semibold hover:bg-opacity-90">Partner With Us</a>
+        <div class="flex justify-between items-center px-4 py-2 bg-gray-50 rounded-xl">
+          <span class="text-sm font-semibold text-gray-500 font-heading">Language / ভাষা</span>
+          <div class="flex gap-4 font-heading text-sm font-bold">
+            <a href="#" class="text-brand-lime">EN</a>
+            <a href="#" class="text-gray-400">BN</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Section 1.1 — Hero Banner (Carousel) -->
+  <section class="hero-carousel-container">
+    
+    <!-- Slide 1: Clinical Research & Laboratory Theme -->
+    <div class="hero-slide active" data-index="0" data-label="01 / 03 — GLOBAL LEADERSHIP">
+      <!-- Background Image -->
+      <div class="hero-slide-bg" style="background-image: url('slider_2362011515946345.jpg');"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-brand-dark/95 via-brand-dark/80 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-transparent"></div>
+      
+      <div class="max-w-7xl mx-auto px-6 h-full flex items-center relative z-10 w-full">
+        <div class="max-w-3xl flex flex-col gap-6">
+          <!-- Tagline Pill -->
+          <div class="hero-animate-el hero-delay-1 inline-flex items-center gap-2 bg-brand-lime/20 border border-brand-lime/30 text-brand-lime px-4 py-1.5 rounded-full w-fit">
+            <span class="w-2 h-2 rounded-full bg-brand-lime animate-pulse"></span>
+            <span class="text-xs font-bold tracking-[0.2em] uppercase font-heading">Vision · Innovation · Generation</span>
+          </div>
+          <!-- Headline -->
+          <h1 class="hero-animate-el hero-delay-2 text-4xl sm:text-6xl md:text-7xl text-white leading-[1.1] tracking-tight">
+            Innovative Medicines for a <br class="hidden sm:inline">
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-lime via-brand-pale to-white">Healthier Generation</span>
+          </h1>
+          <!-- Subheading -->
+          <p class="hero-animate-el hero-delay-3 text-lg md:text-xl text-gray-300 max-w-2xl leading-relaxed font-body">
+            Making premium life-saving oncology, virology, and specialized pharmaceuticals accessible and affordable across Bangladesh and the globe.
+          </p>
+          <!-- CTA Buttons -->
+          <div class="hero-animate-el hero-delay-4 flex flex-col sm:flex-row items-center gap-4 mt-4">
+            <a href="portfolio.html" class="w-full sm:w-auto text-center bg-brand-lime text-white px-8 py-4 rounded-full font-heading font-semibold hover:bg-transparent hover:text-brand-lime border border-brand-lime shadow-xl shadow-brand-lime/20 flex items-center justify-center gap-3">
+              <span>Explore Portfolio</span>
+              <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </a>
+            <a href="contact.html" class="w-full sm:w-auto text-center text-white px-8 py-4 rounded-full font-heading font-semibold bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 flex items-center justify-center gap-2">
+              <span>Contact Us</span>
+              <i data-lucide="mail" class="w-5 h-5 text-brand-lime"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2: cGMP Manufacturing Theme -->
+    <div class="hero-slide" data-index="1" data-label="02 / 03 — ADVANCED TECHNOLOGY">
+      <!-- Background Image -->
+      <div class="hero-slide-bg" style="background-image: url('slider_5305811515946362.jpg');"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-brand-dark/95 via-brand-dark/80 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-transparent"></div>
+      
+      <div class="max-w-7xl mx-auto px-6 h-full flex items-center relative z-10 w-full">
+        <div class="max-w-3xl flex flex-col gap-6">
+          <!-- Tagline Pill -->
+          <div class="hero-animate-el hero-delay-1 inline-flex items-center gap-2 bg-brand-lime/20 border border-brand-lime/30 text-brand-lime px-4 py-1.5 rounded-full w-fit">
+            <span class="w-2 h-2 rounded-full bg-brand-lime animate-pulse"></span>
+            <span class="text-xs font-bold tracking-[0.2em] uppercase font-heading">cGMP Compliant Manufacturing</span>
+          </div>
+          <!-- Headline -->
+          <h1 class="hero-animate-el hero-delay-2 text-4xl sm:text-6xl md:text-7xl text-white leading-[1.1] tracking-tight">
+            World-Class Quality <br class="hidden sm:inline">
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-lime via-brand-pale to-white">Formulation Standards</span>
+          </h1>
+          <!-- Subheading -->
+          <p class="hero-animate-el hero-delay-3 text-lg md:text-xl text-gray-300 max-w-2xl leading-relaxed font-body">
+            Our state-of-the-art Narayanganj manufacturing facility features automated pre-filled syringe lines and advanced NDDS Pellet technology.
+          </p>
+          <!-- CTA Buttons -->
+          <div class="hero-animate-el hero-delay-4 flex flex-col sm:flex-row items-center gap-4 mt-4">
+            <a href="manufacturing.html" class="w-full sm:w-auto text-center bg-brand-lime text-white px-8 py-4 rounded-full font-heading font-semibold hover:bg-transparent hover:text-brand-lime border border-brand-lime shadow-xl shadow-brand-lime/20 flex items-center justify-center gap-3">
+              <span>Our Facility</span>
+              <i data-lucide="factory" class="w-5 h-5"></i>
+            </a>
+            <a href="manufacturing.html" class="w-full sm:w-auto text-center text-white px-8 py-4 rounded-full font-heading font-semibold bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 flex items-center justify-center gap-2">
+              <span>View Technology</span>
+              <i data-lucide="cpu" class="w-5 h-5 text-brand-lime"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3: Global Reach & Compassionate Care Theme -->
+    <div class="hero-slide" data-index="2" data-label="03 / 03 — COMPASSIONATE CARE">
+      <!-- Background Image -->
+      <div class="hero-slide-bg" style="background-image: url('slider_3883141515946372.jpg');"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-brand-dark/95 via-brand-dark/80 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-transparent"></div>
+      
+      <div class="max-w-7xl mx-auto px-6 h-full flex items-center relative z-10 w-full">
+        <div class="max-w-3xl flex flex-col gap-6">
+          <!-- Tagline Pill -->
+          <div class="hero-animate-el hero-delay-1 inline-flex items-center gap-2 bg-brand-lime/20 border border-brand-lime/30 text-brand-lime px-4 py-1.5 rounded-full w-fit">
+            <span class="w-2 h-2 rounded-full bg-brand-lime animate-pulse"></span>
+            <span class="text-xs font-bold tracking-[0.2em] uppercase font-heading">Expanding Global Footprint</span>
+          </div>
+          <!-- Headline -->
+          <h1 class="hero-animate-el hero-delay-2 text-4xl sm:text-6xl md:text-7xl text-white leading-[1.1] tracking-tight">
+            Empowering Patients <br class="hidden sm:inline">
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-lime via-brand-pale to-white">In Over 140 Countries</span>
+          </h1>
+          <!-- Subheading -->
+          <p class="hero-animate-el hero-delay-3 text-lg md:text-xl text-gray-300 max-w-2xl leading-relaxed font-body">
+            Bridging the healthcare gap through extensive export networks, domestic distribution hubs, and dedicated Patient Support Programs.
+          </p>
+          <!-- CTA Buttons -->
+          <div class="hero-animate-el hero-delay-4 flex flex-col sm:flex-row items-center gap-4 mt-4">
+            <a href="global-reach.html" class="w-full sm:w-auto text-center bg-brand-lime text-white px-8 py-4 rounded-full font-heading font-semibold hover:bg-transparent hover:text-brand-lime border border-brand-lime shadow-xl shadow-brand-lime/20 flex items-center justify-center gap-3">
+              <span>Global Operations</span>
+              <i data-lucide="globe" class="w-5 h-5"></i>
+            </a>
+            <a href="contact.html?type=partnership" class="w-full sm:w-auto text-center text-white px-8 py-4 rounded-full font-heading font-semibold bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 flex items-center justify-center gap-2">
+              <span>Partner With Us</span>
+              <i data-lucide="handshake" class="w-5 h-5 text-brand-lime"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide Controls -->
+    <div class="absolute bottom-10 left-6 right-6 max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 z-20 text-white/50 text-xs font-bold font-heading">
+      <div id="slider-label" class="tracking-widest text-white/70 uppercase">01 / 03 — GLOBAL LEADERSHIP</div>
+      <div class="flex items-center gap-6">
+        <!-- Navigation Arrows -->
+        <div class="flex gap-2">
+          <button id="prev-slide-btn" class="p-2 rounded-full border border-white/10 hover:border-white/30 bg-white/5 hover:bg-white/10 text-white transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer flex items-center justify-center">
+            <i data-lucide="chevron-left" class="w-4 h-4 text-white"></i>
+          </button>
+          <button id="next-slide-btn" class="p-2 rounded-full border border-white/10 hover:border-white/30 bg-white/5 hover:bg-white/10 text-white transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer flex items-center justify-center">
+            <i data-lucide="chevron-right" class="w-4 h-4 text-white"></i>
+          </button>
+        </div>
+        <!-- Indicator Dots -->
+        <div class="flex gap-2.5 items-center">
+          <button class="slide-indicator w-8 h-1.5 bg-brand-lime rounded-full transition-all duration-300 cursor-pointer" data-slide="0"></button>
+          <button class="slide-indicator w-4 h-1.5 bg-white/20 rounded-full hover:bg-white/40 transition-all duration-300 cursor-pointer" data-slide="1"></button>
+          <button class="slide-indicator w-4 h-1.5 bg-white/20 rounded-full hover:bg-white/40 transition-all duration-300 cursor-pointer" data-slide="2"></button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Section 1.2 — Key Statistics Bar -->
+  <section class="bg-brand-dark border-t border-white/5 py-12 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-8 md:gap-4 divide-y md:divide-y-0 md:divide-x divide-white/10">
+        
+        <!-- Tile 1 -->
+        <div class="flex flex-col items-center justify-center p-4 text-center">
+          <span class="text-3xl md:text-4xl font-heading font-bold text-white tracking-tight" data-count="150">0+</span>
+          <span class="text-xs text-brand-lime uppercase tracking-widest font-heading font-bold mt-2">Generics</span>
+        </div>
+
+        <!-- Tile 2 -->
+        <div class="flex flex-col items-center justify-center p-4 text-center pt-8 md:pt-4">
+          <span class="text-3xl md:text-4xl font-heading font-bold text-white tracking-tight" data-count="240">0+</span>
+          <span class="text-xs text-brand-lime uppercase tracking-widest font-heading font-bold mt-2">Presentations</span>
+        </div>
+
+        <!-- Tile 3 -->
+        <div class="flex flex-col items-center justify-center p-4 text-center pt-8 md:pt-4">
+          <span class="text-3xl md:text-4xl font-heading font-bold text-white tracking-tight" data-count="30000" data-step="500">0+</span>
+          <span class="text-xs text-brand-lime uppercase tracking-widest font-heading font-bold mt-2">Physicians</span>
+        </div>
+
+        <!-- Tile 4 -->
+        <div class="flex flex-col items-center justify-center p-4 text-center pt-8 md:pt-4">
+          <span class="text-3xl md:text-4xl font-heading font-bold text-white tracking-tight" data-count="50000" data-step="800">0+</span>
+          <span class="text-xs text-brand-lime uppercase tracking-widest font-heading font-bold mt-2">Pharmacies</span>
+        </div>
+
+        <!-- Tile 5 -->
+        <div class="flex flex-col items-center justify-center p-4 text-center pt-8 md:pt-4">
+          <span class="text-3xl md:text-4xl font-heading font-bold text-white tracking-tight" data-count="18">0+</span>
+          <span class="text-xs text-brand-lime uppercase tracking-widest font-heading font-bold mt-2">Depots</span>
+        </div>
+
+        <!-- Tile 6 -->
+        <div class="flex flex-col items-center justify-center p-4 text-center pt-8 md:pt-4">
+          <span class="text-3xl md:text-4xl font-heading font-bold text-white tracking-tight" data-count="15">0+</span>
+          <span class="text-xs text-brand-lime uppercase tracking-widest font-heading font-bold mt-2">Exports</span>
+        </div>
+
+        <!-- Tile 7 -->
+        <div class="flex flex-col items-center justify-center p-4 text-center pt-8 md:pt-4">
+          <span class="text-3xl md:text-4xl font-heading font-bold text-white tracking-tight" data-count="1800" data-step="30">0+</span>
+          <span class="text-xs text-brand-lime uppercase tracking-widest font-heading font-bold mt-2">Sales Force</span>
+        </div>
+
+        <!-- Tile 8 -->
+        <div class="flex flex-col items-center justify-center p-4 text-center pt-8 md:pt-4">
+          <span class="text-3xl md:text-4xl font-heading font-bold text-white tracking-tight" data-count="140">0+</span>
+          <span class="text-xs text-brand-lime uppercase tracking-widest font-heading font-bold mt-2">Patient Reach</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1.3 — Company Snapshot -->
+  <section class="py-24 bg-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+        
+        <!-- Left: Image Container -->
+        <div class="lg:col-span-6 relative">
+          <!-- Main curved photo matching high-craft image grids of sample -->
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl shadow-gray-200 border-8 border-white z-10 aspect-video lg:aspect-[4/3] group">
+            <img src="Factory.png" alt="Everest cGMP Manufacturing Plant" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+            <!-- Video Teaser Icon Overlay -->
+            <button id="play-video-btn" class="absolute inset-0 w-full h-full flex items-center justify-center bg-black/20 group-hover:bg-black/10 cursor-pointer focus:outline-none" aria-label="Play Corporate Video">
+              <span class="w-16 h-16 rounded-full bg-brand-lime text-white flex items-center justify-center shadow-lg shadow-brand-lime/40 group-hover:scale-110 active:scale-95 transition-transform duration-300">
+                <i data-lucide="play" class="w-6 h-6 fill-white ml-1"></i>
+              </span>
+            </button>
+          </div>
+          
+          <!-- Background geometric mint blur decorative -->
+          <div class="absolute -top-10 -left-10 w-48 h-48 rounded-full bg-brand-honeydew filter blur-3xl opacity-60 z-0"></div>
+          <div class="absolute -bottom-10 -right-10 w-64 h-64 rounded-full bg-brand-pale/30 filter blur-3xl opacity-60 z-0"></div>
+        </div>
+
+        <!-- Right: Text Content -->
+        <div class="lg:col-span-6 flex flex-col gap-6">
+          <div class="flex flex-col gap-2">
+            <span class="text-brand-lime text-xs font-bold tracking-[0.2em] uppercase font-heading">COMPANY OVERVIEW</span>
+            <h2 class="text-4xl md:text-5xl tracking-tight leading-tight">We Are Committed to Delivering Quality Healthcare</h2>
+          </div>
+          
+          <div class="h-1 bg-brand-honeydew w-20 rounded-full">
+            <div class="h-1 bg-brand-lime w-8 rounded-full"></div>
+          </div>
+          
+          <p class="text-gray-600 text-base md:text-lg leading-relaxed">
+            Everest Pharmaceuticals Limited is a decade-long innovation-driven manufacturer based in Bangladesh, dedicated to producing global-standard oncology and specialized medicine.
+          </p>
+          <p class="text-gray-600 text-base md:text-lg leading-relaxed">
+            Founded by clinical and financial professionals, we aim to leverage local TRIPS exceptions to manufacture life-saving generics, ensuring clinical efficacy is never compromised for affordability.
+          </p>
+
+          <!-- Core Value Cards teaser -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
+            <div class="flex gap-4 items-start p-4 rounded-2xl bg-brand-gray border border-gray-100 hover:border-brand-lime/25 hover:shadow-lg">
+              <div class="p-3 bg-brand-honeydew rounded-xl text-brand-lime">
+                <i data-lucide="award" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-semibold tracking-wide uppercase font-heading text-gray-800">WHO cGMP Compliance</h4>
+                <p class="text-xs text-gray-500 mt-1">Strict adherence to premium global standards.</p>
+              </div>
+            </div>
+
+            <div class="flex gap-4 items-start p-4 rounded-2xl bg-brand-gray border border-gray-100 hover:border-brand-lime/25 hover:shadow-lg">
+              <div class="p-3 bg-brand-honeydew rounded-xl text-brand-lime">
+                <i data-lucide="zap" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-semibold tracking-wide uppercase font-heading text-gray-800">Direct Innovation</h4>
+                <p class="text-xs text-gray-500 mt-1">First-in-market NDDS Pellet development.</p>
+              </div>
+            </div>
+          </div>
+
+          <a href="about.html" class="w-fit bg-brand-honeydew text-brand-lime px-8 py-3.5 rounded-full font-heading font-semibold hover:bg-brand-lime hover:text-white flex items-center gap-2 mt-4 hover:scale-105 active:scale-95 border border-brand-lime/10">
+            <span>Learn Our Story</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1.4 — Latest News -->
+  <section class="py-24 bg-white relative overflow-hidden border-b border-gray-100">
+    <!-- Glowing background nodes matching premium craft style of site -->
+    <div class="absolute -right-24 top-1/4 w-96 h-96 rounded-full bg-brand-honeydew/40 filter blur-3xl opacity-60 z-0"></div>
+    <div class="absolute -left-24 bottom-1/4 w-96 h-96 rounded-full bg-brand-pale/20 filter blur-3xl opacity-60 z-0"></div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      
+      <!-- Section Intro Header -->
+      <div class="flex flex-col gap-2 mb-16 text-center max-w-2xl mx-auto">
+        <span class="text-brand-lime text-xs font-bold tracking-[0.2em] uppercase font-heading">WHAT'S NEW</span>
+        <h2 class="text-3xl sm:text-4xl tracking-tight leading-tight">Latest News & Corporate Updates</h2>
+        <div class="h-1 bg-brand-honeydew w-20 rounded-full mx-auto mt-2">
+          <div class="h-1 bg-brand-lime w-8 rounded-full"></div>
+        </div>
+      </div>
+
+      <!-- Featured News Card Container -->
+      <div class="p-8 sm:p-12 rounded-3xl bg-brand-gray border border-gray-100 shadow-xl shadow-gray-50 flex flex-col lg:flex-row gap-12 items-center hover:shadow-2xl transition-all duration-300">
+        
+        <!-- Left Column: News Content -->
+        <div class="w-full lg:w-7/12 flex flex-col gap-6 text-left">
+          
+          <!-- Category Badge & Date -->
+          <div class="flex items-center gap-3">
+            <span class="text-[10px] font-bold text-white bg-brand-lime uppercase tracking-widest font-heading px-3 py-1 rounded-full">Product Launch</span>
+            <span class="text-xs font-semibold text-gray-400 font-heading">May 21, 2026</span>
+          </div>
+
+          <!-- Headline -->
+          <h3 class="text-2xl sm:text-3xl md:text-4xl text-gray-900 tracking-tight leading-snug">
+            Everest Pharma Launches Tirzide: A New Era in Obesity Management
+          </h3>
+
+          <div class="h-[1px] bg-gray-200/80 w-full"></div>
+
+          <!-- Body Description -->
+          <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+            Everest Pharmaceuticals has officially entered the competitive weight-loss landscape with the introduction of <strong class="text-brand-lime font-semibold">Tirzide</strong>, a breakthrough therapy featuring the active ingredient <span class="font-medium text-gray-800">Tirzepatide INN</span>. This "next-generation" drug is designed to address the growing global health challenge of obesity.
+          </p>
+
+          <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+            As a weekly pre-filled syringe injectable, Tirzide provides patient-centric dosing across multiple strengths (2.5mg, 5mg, 7.5mg, 10mg), ensuring precision, compliance, and clinical standard safety.
+          </p>
+
+          <!-- Action CTA Link -->
+          <div class="flex flex-wrap gap-4 items-center mt-2">
+            <a href="portfolio.html" class="bg-brand-lime text-white px-6 py-3 rounded-full font-heading text-sm font-semibold border border-brand-lime hover:bg-transparent hover:text-brand-lime shadow-lg shadow-brand-lime/20 hover:scale-105 active:scale-95 flex items-center gap-2">
+              <span>View Product Details</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+            <a href="contact.html?type=partnership" class="text-gray-700 hover:text-brand-lime px-4 py-2 font-heading text-sm font-semibold flex items-center gap-1.5 hover:underline">
+              <span>Request Medical Info</span>
+              <i data-lucide="chevron-right" class="w-4.5 h-4.5"></i>
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Image Banner -->
+        <div class="w-full lg:w-5/12 flex items-center justify-center relative">
+          <!-- Glassmorphic border container matching theme -->
+          <div class="relative rounded-2xl overflow-hidden shadow-xl border-4 border-white select-none group w-full bg-[#0b3c7c] hover:shadow-2xl transition-all duration-300">
+            <img src="Tirzide-Ad.jpg" alt="Tirzide Tirzepatide INN - Obesity Management" class="w-full h-auto block group-hover:scale-[1.02] transition-transform duration-500">
+            <!-- Subtle gradient hover overlay -->
+            <div class="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+          </div>
+          
+          <!-- Decorative circular neon background glows -->
+          <div class="absolute -bottom-6 -right-6 w-32 h-32 rounded-full bg-brand-lime/10 filter blur-2xl opacity-40 z-0"></div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Section 1.5 — Therapeutic Focus Areas -->
+  <section class="py-24 bg-brand-gray relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      
+      <!-- Section Intro Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+        <div class="flex flex-col gap-2">
+          <span class="text-brand-lime text-xs font-bold tracking-[0.2em] uppercase font-heading">THERAPEUTIC FOCUS</span>
+          <h2 class="text-4xl md:text-5xl tracking-tight leading-tight">Core Therapeutic Portfolios</h2>
+        </div>
+        <p class="text-gray-500 max-w-md text-base leading-relaxed">
+          Pioneering clinical generic products formulated to target specific disease verticals, from oncology to general wellness.
+        </p>
+      </div>
+
+      <!-- Grid Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
+        
+        <!-- Card 1 (Oncology) -->
+        <a href="portfolio.html?focus=oncology" class="group flex flex-col p-8 rounded-3xl bg-white border border-gray-100 shadow-xl shadow-gray-100/50 hover:border-brand-lime hover:shadow-2xl hover:shadow-brand-lime/5 hover:translate-y-[-6px]">
+          <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-500 flex items-center justify-center mb-6 group-hover:scale-110">
+            <i data-lucide="activity" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl mb-2 text-gray-800 font-heading">Oncology</h3>
+          <p class="text-sm text-gray-400 mb-6 flex-grow leading-relaxed">Specialized care treatments for oncology health solutions.</p>
+          <div class="flex flex-col border-t border-gray-50 pt-4 gap-2">
+            <div class="flex justify-between text-xs font-semibold text-gray-500">
+              <span>Generics:</span>
+              <span class="text-brand-lime">40+ Brands</span>
+            </div>
+            <div class="flex justify-between text-xs font-semibold text-gray-500">
+              <span>Pres.:</span>
+              <span class="text-brand-lime">70 Forms</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 2 (Hematology) -->
+        <a href="portfolio.html?focus=hematology" class="group flex flex-col p-8 rounded-3xl bg-white border border-gray-100 shadow-xl shadow-gray-100/50 hover:border-brand-lime hover:shadow-2xl hover:shadow-brand-lime/5 hover:translate-y-[-6px]">
+          <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-500 flex items-center justify-center mb-6 group-hover:scale-110">
+            <i data-lucide="droplet" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl mb-2 text-gray-800 font-heading">Hematology</h3>
+          <p class="text-sm text-gray-400 mb-6 flex-grow leading-relaxed">Pioneering drug developments for blood-borne diseases.</p>
+          <div class="flex flex-col border-t border-gray-50 pt-4 gap-2">
+            <div class="flex justify-between text-xs font-semibold text-gray-500">
+              <span>Generics:</span>
+              <span class="text-brand-lime">15 Brands</span>
+            </div>
+            <div class="flex justify-between text-xs font-semibold text-gray-500">
+              <span>Pres.:</span>
+              <span class="text-brand-lime">30 Forms</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 3 (Immunotherapy) -->
+        <a href="portfolio.html?focus=immunotherapy" class="group flex flex-col p-8 rounded-3xl bg-white border border-gray-100 shadow-xl shadow-gray-100/50 hover:border-brand-lime hover:shadow-2xl hover:shadow-brand-lime/5 hover:translate-y-[-6px]">
+          <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-500 flex items-center justify-center mb-6 group-hover:scale-110">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl mb-2 text-gray-800 font-heading">Immuno-Rx</h3>
+          <p class="text-sm text-gray-400 mb-6 flex-grow leading-relaxed">Next-generation immunotherapies to empower host defense.</p>
+          <div class="flex flex-col border-t border-gray-50 pt-4 gap-2">
+            <div class="flex justify-between text-xs font-semibold text-gray-500">
+              <span>Generics:</span>
+              <span class="text-brand-lime">5 Brands</span>
+            </div>
+            <div class="flex justify-between text-xs font-semibold text-gray-500">
+              <span>Pres.:</span>
+              <span class="text-brand-lime">10 Forms</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 4 (Hepatology) -->
+        <a href="portfolio.html?focus=hepatology" class="group flex flex-col p-8 rounded-3xl bg-white border border-gray-100 shadow-xl shadow-gray-100/50 hover:border-brand-lime hover:shadow-2xl hover:shadow-brand-lime/5 hover:translate-y-[-6px]">
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center mb-6 group-hover:scale-110">
+            <i data-lucide="dna" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl mb-2 text-gray-800 font-heading">Virology</h3>
+          <p class="text-sm text-gray-400 mb-6 flex-grow leading-relaxed">Hepatology and viral replication pathway control agents.</p>
+          <div class="flex flex-col border-t border-gray-50 pt-4 gap-2">
+            <div class="flex justify-between text-xs font-semibold text-gray-500">
+              <span>Generics:</span>
+              <span class="text-brand-lime">15 Brands</span>
+            </div>
+            <div class="flex justify-between text-xs font-semibold text-gray-500">
+              <span>Pres.:</span>
+              <span class="text-brand-lime">50 Forms</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 5 (General Medicine) -->
+        <a href="portfolio.html?focus=general" class="group flex flex-col p-8 rounded-3xl bg-white border border-gray-100 shadow-xl shadow-gray-100/50 hover:border-brand-lime hover:shadow-2xl hover:shadow-brand-lime/5 hover:translate-y-[-6px]">
+          <div class="w-12 h-12 rounded-2xl bg-brand-honeydew text-brand-lime flex items-center justify-center mb-6 group-hover:scale-110">
+            <i data-lucide="pill" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl mb-2 text-gray-800 font-heading">General Rx</h3>
+          <p class="text-sm text-gray-400 mb-6 flex-grow leading-relaxed">Broad spectrum cardiovascular and gastrointestinal medicines.</p>
+          <div class="flex flex-col border-t border-gray-50 pt-4 gap-2">
+            <div class="flex justify-between text-xs font-semibold text-gray-500">
+              <span>Generics:</span>
+              <span class="text-brand-lime">85 Brands</span>
+            </div>
+            <div class="flex justify-between text-xs font-semibold text-gray-500">
+              <span>Pres.:</span>
+              <span class="text-brand-lime">130 Forms</span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1.6 — Global Presence Teaser -->
+  <section class="py-24 bg-brand-dark text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+        
+        <!-- Left: Text Summary -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <span class="text-brand-lime text-xs font-bold tracking-[0.2em] uppercase font-heading">GLOBAL NETWORK</span>
+          <h2 class="text-4xl md:text-5xl text-white tracking-tight leading-tight">Delivering Healthcare Across the Globe</h2>
+          <div class="h-[1px] bg-white/10 w-full my-2"></div>
+          
+          <p class="text-gray-400 leading-relaxed text-base md:text-lg">
+            Our products serve clinical demands globally, supported by strategic business partnerships and our specialized Patient Support Program (PSP) in 140+ countries.
+          </p>
+
+          <div class="flex flex-wrap gap-4 mt-2">
+            <span class="bg-white/5 border border-white/10 text-brand-lime text-xs font-bold px-4 py-2 rounded-full font-heading uppercase">Latin America</span>
+            <span class="bg-white/5 border border-white/10 text-brand-lime text-xs font-bold px-4 py-2 rounded-full font-heading uppercase">Africa</span>
+            <span class="bg-white/5 border border-white/10 text-brand-lime text-xs font-bold px-4 py-2 rounded-full font-heading uppercase">South/East Asia</span>
+            <span class="bg-white/5 border border-white/10 text-brand-lime text-xs font-bold px-4 py-2 rounded-full font-heading uppercase">Central Asia</span>
+          </div>
+
+          <div class="flex flex-col gap-4 mt-4 bg-white/5 border border-white/5 p-6 rounded-3xl">
+            <div class="flex gap-4 items-center">
+              <i data-lucide="globe" class="w-8 h-8 text-brand-lime shrink-0"></i>
+              <div>
+                <h4 class="text-sm font-semibold uppercase tracking-wider font-heading text-gray-200">Export & Licensing</h4>
+                <p class="text-xs text-gray-400 mt-0.5">46 registered products in 15+ export partners.</p>
+              </div>
+            </div>
+          </div>
+
+          <a href="global-reach.html" class="w-fit bg-brand-lime text-white px-8 py-3.5 rounded-full font-heading font-semibold hover:bg-white hover:text-brand-dark flex items-center gap-2 mt-4 hover:scale-105 active:scale-95 shadow-lg shadow-brand-lime/10">
+            <span>View Global Operations</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- Right: Map Graphics Mockup -->
+        <div class="lg:col-span-7 flex justify-center relative">
+          <!-- Glassmorphism SVG interactive container -->
+          <div class="w-full aspect-[4/3] glass-card rounded-3xl p-6 border border-white/5 flex flex-col justify-between relative overflow-hidden bg-white/5 select-none shadow-2xl shadow-black/20">
+            <div class="flex items-center justify-between text-xs text-white/40 font-heading">
+              <span>EVEREST GLOBAL PRESENCE MAP</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-brand-lime animate-pulse"></span>ACTIVE CHANNELS</span>
+            </div>
+            
+            <!-- Simplified vector world map SVG layout -->
+            <svg viewBox="0 0 1000 500" class="w-full h-auto opacity-75">
+              <path fill="rgba(255,255,255,0.06)" d="M150,150 Q180,120 200,100 T250,80 T300,120 T350,150 T400,140 T450,120 T500,80 T550,110 T600,150 T650,120 T700,80 T750,90 T800,120 T850,140 Z"/>
+              <path fill="rgba(255,255,255,0.06)" d="M180,300 Q200,280 230,290 T280,310 T330,340 T380,380 T430,350 T480,320 T530,330 T580,300 T630,280 T680,260 T730,290 T780,310 T830,350 Z"/>
+              <!-- Bangladesh Base Center Pin -->
+              <circle cx="680" cy="220" r="16" fill="rgba(43,186,52,0.2)" class="animate-ping" />
+              <circle cx="680" cy="220" r="6" fill="#2bba34" />
+              <!-- Highlight Export Pins -->
+              <g fill="#b6ffa5" stroke="#051817" stroke-width="1.5">
+                <circle cx="600" cy="230" r="4" class="cursor-pointer hover:r-6" title="Vietnam" />
+                <circle cx="630" cy="250" r="4" class="cursor-pointer hover:r-6" title="Philippines" />
+                <circle cx="650" cy="220" r="4" class="cursor-pointer hover:r-6" title="Cambodia" />
+                <circle cx="670" cy="230" r="4" class="cursor-pointer hover:r-6" title="Myanmar" />
+                <circle cx="660" cy="205" r="4" class="cursor-pointer hover:r-6" title="Nepal" />
+                <circle cx="650" cy="235" r="4" class="cursor-pointer hover:r-6" title="Sri Lanka" />
+                <circle cx="560" cy="210" r="4" class="cursor-pointer hover:r-6" title="Pakistan" />
+                <circle cx="540" cy="180" r="4" class="cursor-pointer hover:r-6" title="Afghanistan" />
+                <circle cx="500" cy="290" r="4" class="cursor-pointer hover:r-6" title="Kenya" />
+                <circle cx="460" cy="280" r="4" class="cursor-pointer hover:r-6" title="Nigeria" />
+                <circle cx="280" cy="320" r="4" class="cursor-pointer hover:r-6" title="Uruguay" />
+                <circle cx="260" cy="260" r="4" class="cursor-pointer hover:r-6" title="Dominican Republic" />
+              </g>
+            </svg>
+            
+            <div class="flex justify-between items-end border-t border-white/5 pt-4 text-xs text-gray-400">
+              <span>Interactive: Hover dots to identify regional export channels.</span>
+              <span class="font-bold text-brand-lime">PSP Active: 140+ Nations</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1.7 — Milestones Timeline Teaser -->
+  <section class="py-24 bg-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <!-- Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+        <div class="flex flex-col gap-2">
+          <span class="text-brand-lime text-xs font-bold tracking-[0.2em] uppercase font-heading">OUR PATHWAY</span>
+          <h2 class="text-4xl md:text-5xl tracking-tight leading-tight">Key Milestones</h2>
+        </div>
+        <a href="about.html#timeline" class="text-brand-lime font-heading text-sm font-semibold hover:translate-x-1.5 flex items-center gap-2">
+          <span>View Full Timeline</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Horizontal scrollable timeline track -->
+      <div class="flex gap-6 overflow-x-auto pb-8 scroll-smooth select-none scrollbar-none" id="timeline-track">
+        
+        <!-- Block 1 -->
+        <div class="flex-shrink-0 w-80 p-8 rounded-3xl bg-brand-gray border border-gray-100 flex flex-col gap-4 relative">
+          <span class="text-4xl font-bold font-heading text-brand-lime leading-none">2018</span>
+          <h4 class="text-lg font-heading text-gray-800">Company Founded</h4>
+          <p class="text-sm text-gray-500 leading-relaxed">Incorporation and baseline planning for WHO-cGMP compliant formulations.</p>
+          <div class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-white border border-gray-100 shadow flex items-center justify-center text-gray-300">01</div>
+        </div>
+
+        <!-- Block 2 -->
+        <div class="flex-shrink-0 w-80 p-8 rounded-3xl bg-brand-gray border border-gray-100 flex flex-col gap-4 relative">
+          <span class="text-4xl font-bold font-heading text-brand-lime leading-none">2019</span>
+          <h4 class="text-lg font-heading text-gray-800">Onco & Virology</h4>
+          <p class="text-sm text-gray-500 leading-relaxed">State-of-the-art production dedicated lines active for oncology medicines.</p>
+          <div class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-white border border-gray-100 shadow flex items-center justify-center text-gray-300">02</div>
+        </div>
+
+        <!-- Block 3 -->
+        <div class="flex-shrink-0 w-80 p-8 rounded-3xl bg-brand-gray border border-gray-100 flex flex-col gap-4 relative">
+          <span class="text-4xl font-bold font-heading text-brand-lime leading-none">2020</span>
+          <h4 class="text-lg font-heading text-gray-800">Global Exports</h4>
+          <p class="text-sm text-gray-500 leading-relaxed">First export consignment dispatched globally to meet oncology patients demand.</p>
+          <div class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-white border border-gray-100 shadow flex items-center justify-center text-gray-300">03</div>
+        </div>
+
+        <!-- Block 4 -->
+        <div class="flex-shrink-0 w-80 p-8 rounded-3xl bg-brand-gray border border-gray-100 flex flex-col gap-4 relative">
+          <span class="text-4xl font-bold font-heading text-brand-lime leading-none">2021</span>
+          <h4 class="text-lg font-heading text-gray-800">General Market</h4>
+          <p class="text-sm text-gray-500 leading-relaxed">Launched broad-spectrum generic products locally across all distribution cells.</p>
+          <div class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-white border border-gray-100 shadow flex items-center justify-center text-gray-300">04</div>
+        </div>
+
+        <!-- Block 5 -->
+        <div class="flex-shrink-0 w-80 p-8 rounded-3xl bg-brand-gray border border-gray-100 flex flex-col gap-4 relative">
+          <span class="text-4xl font-bold font-heading text-brand-lime leading-none">2023</span>
+          <h4 class="text-lg font-heading text-gray-800">Agrogenics & SBUs</h4>
+          <p class="text-sm text-gray-500 leading-relaxed">Establishment of specialized subsidiary businesses including Agrogenics.</p>
+          <div class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-white border border-gray-100 shadow flex items-center justify-center text-gray-300">05</div>
+        </div>
+
+        <!-- Block 6 -->
+        <div class="flex-shrink-0 w-80 p-8 rounded-3xl bg-brand-gray border border-gray-100 flex flex-col gap-4 relative">
+          <span class="text-4xl font-bold font-heading text-brand-lime leading-none">2026</span>
+          <h4 class="text-lg font-heading text-gray-800">Pre-Filled Injectables</h4>
+          <p class="text-sm text-gray-500 leading-relaxed">Inception of automated high-end pre-filled syringe medical facilities.</p>
+          <div class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-white border border-gray-100 shadow flex items-center justify-center text-gray-300">06</div>
+        </div>
+
+      </div>
+
+      <!-- Arrow Controls Mockup -->
+      <div class="flex justify-end gap-3 mt-6">
+        <button onclick="document.getElementById('timeline-track').scrollLeft -= 340" class="p-3 bg-gray-50 border border-gray-100 rounded-full hover:bg-gray-100 text-gray-700 hover:scale-105 active:scale-95">
+          <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+        <button onclick="document.getElementById('timeline-track').scrollLeft += 340" class="p-3 bg-gray-50 border border-gray-100 rounded-full hover:bg-gray-100 text-gray-700 hover:scale-105 active:scale-95">
+          <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Section 1.8 — Leadership Message Teaser -->
+  <section class="py-24 bg-brand-gray border-t border-gray-100 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <!-- Header -->
+      <div class="flex flex-col gap-2 mb-16 text-center max-w-2xl mx-auto">
+        <span class="text-brand-lime text-xs font-bold tracking-[0.2em] uppercase font-heading">LEADERSHIP MESSAGES</span>
+        <h2 class="text-4xl md:text-5xl tracking-tight leading-tight">Messages From Our Core Directors</h2>
+        <div class="h-1 bg-brand-honeydew w-20 rounded-full mx-auto mt-2">
+          <div class="h-1 bg-brand-lime w-8 rounded-full"></div>
+        </div>
+      </div>
+
+      <!-- Quote Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <!-- MD Quote -->
+        <div class="p-8 md:p-12 rounded-3xl bg-white border border-gray-100 shadow-xl shadow-gray-100/50 flex flex-col justify-between hover:shadow-2xl relative">
+          <i data-lucide="quote" class="w-12 h-12 text-brand-honeydew absolute top-6 right-6 select-none opacity-50"></i>
+          
+          <div class="flex flex-col gap-6">
+            <p class="text-gray-600 text-base md:text-lg italic leading-relaxed z-10">
+              "Everest has already attracted some of the sharpest minds to pioneer clinical breakthroughs. In oncology, our vision has always been to remove the barrier of treatment cost so patient outcomes are secure, both locally and internationally."
+            </p>
+          </div>
+
+          <div class="flex gap-4 items-center mt-8 pt-6 border-t border-gray-50">
+            <div class="w-16 h-16 rounded-full bg-brand-honeydew overflow-hidden border-2 border-brand-lime select-none">
+              <div class="w-full h-full bg-brand-teal text-white flex items-center justify-center font-heading font-bold text-xl">ZH</div>
+            </div>
+            <div>
+              <h4 class="font-heading text-lg font-bold text-gray-800">Md. Zakir Hossain</h4>
+              <p class="text-xs font-bold text-brand-lime tracking-wider uppercase font-heading">Co-Founder & Managing Director</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CEO Quote -->
+        <div class="p-8 md:p-12 rounded-3xl bg-white border border-gray-100 shadow-xl shadow-gray-100/50 flex flex-col justify-between hover:shadow-2xl relative">
+          <i data-lucide="quote" class="w-12 h-12 text-brand-honeydew absolute top-6 right-6 select-none opacity-50"></i>
+          
+          <div class="flex flex-col gap-6">
+            <p class="text-gray-600 text-base md:text-lg italic leading-relaxed z-10">
+              "Innovation is our passion. We design and deliver custom specialized pipelines, including high-yield hematology and oncology presentations, ensuring that WHO cGMP guidelines govern every single molecule we formulate."
+            </p>
+          </div>
+
+          <div class="flex gap-4 items-center mt-8 pt-6 border-t border-gray-50">
+            <div class="w-16 h-16 rounded-full bg-brand-honeydew overflow-hidden border-2 border-brand-lime select-none">
+              <div class="w-full h-full bg-brand-teal text-white flex items-center justify-center font-heading font-bold text-xl">AH</div>
+            </div>
+            <div>
+              <h4 class="font-heading text-lg font-bold text-gray-800">AKM Anwarul Hoq</h4>
+              <p class="text-xs font-bold text-brand-lime tracking-wider uppercase font-heading">Co-Founder & Chief Executive Officer</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="flex justify-center mt-12">
+        <a href="about.html#leadership" class="bg-brand-honeydew text-brand-lime px-8 py-3.5 rounded-full font-heading font-semibold hover:bg-brand-lime hover:text-white flex items-center gap-2 hover:scale-105 active:scale-95 border border-brand-lime/10">
+          <span>Read Full Executive Profiles</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Global Footer -->
+  <footer class="bg-brand-dark text-white pt-20 pb-10 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-white/10">
+        
+        <!-- Col 1: Brand -->
+        <div class="md:col-span-4 flex flex-col gap-6">
+          <a href="index.html" class="flex items-center gap-3 w-fit">
+            <img src="Everest Logo.png" alt="Everest Pharmaceuticals Ltd." class="h-12 w-auto brightness-0 invert object-contain">
+          </a>
+          <p class="text-gray-400 text-sm leading-relaxed max-w-sm">
+            Clinical generics formulation governed by cGMP quality standards. We serve key specialized segments across domestic and global channels.
+          </p>
+          <div class="flex gap-3">
+            <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 hover:border-brand-lime hover:text-brand-lime flex items-center justify-center hover:scale-110"><i data-lucide="linkedin" class="w-4.5 h-4.5"></i></a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 hover:border-brand-lime hover:text-brand-lime flex items-center justify-center hover:scale-110"><i data-lucide="facebook" class="w-4.5 h-4.5"></i></a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 hover:border-brand-lime hover:text-brand-lime flex items-center justify-center hover:scale-110"><i data-lucide="instagram" class="w-4.5 h-4.5"></i></a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 hover:border-brand-lime hover:text-brand-lime flex items-center justify-center hover:scale-110"><i data-lucide="youtube" class="w-4.5 h-4.5"></i></a>
+          </div>
+        </div>
+
+        <!-- Col 2: Navigation Links -->
+        <div class="md:col-span-3 flex flex-col gap-6">
+          <h4 class="font-heading text-sm font-bold uppercase tracking-widest text-brand-lime">Quick Links</h4>
+          <nav class="flex flex-col gap-3 font-heading text-sm font-medium text-gray-400">
+            <a href="index.html" class="hover:text-white">Home</a>
+            <a href="about.html" class="hover:text-white">About Us</a>
+            <a href="portfolio.html" class="hover:text-white">Business & Portfolio</a>
+            <a href="manufacturing.html" class="hover:text-white">Manufacturing & Quality</a>
+            <a href="global-reach.html" class="hover:text-white">Global Reach</a>
+            <a href="csr.html" class="hover:text-white">CSR & Sustainability</a>
+            <a href="contact.html" class="hover:text-white">Contact Us</a>
+          </nav>
+        </div>
+
+        <!-- Col 3: Contact details -->
+        <div class="md:col-span-5 flex flex-col gap-6 text-sm">
+          <h4 class="font-heading text-sm font-bold uppercase tracking-widest text-brand-lime">Contact Info</h4>
+          
+          <div class="flex flex-col gap-4 text-gray-400">
+            
+            <div class="flex gap-3">
+              <i data-lucide="map-pin" class="w-5 h-5 text-brand-lime shrink-0"></i>
+              <div>
+                <strong class="text-white block text-xs tracking-wider uppercase font-heading">Corporate Office:</strong>
+                <span>Rahman's Regnum Centre (10th & 11th floor), 191/1 Tejgaon C/A, Dhaka-1208, Bangladesh</span>
+              </div>
+            </div>
+
+            <div class="flex gap-3">
+              <i data-lucide="factory" class="w-5 h-5 text-brand-lime shrink-0"></i>
+              <div>
+                <strong class="text-white block text-xs tracking-wider uppercase font-heading">Manufacturing Plant:</strong>
+                <span>BSCIC I/A, Kanchpur, Narayanganj, Bangladesh</span>
+              </div>
+            </div>
+
+            <div class="flex gap-3">
+              <i data-lucide="phone" class="w-5 h-5 text-brand-lime shrink-0"></i>
+              <div>
+                <span class="block">T: +88 02 8878897-98</span>
+                <span class="block">E: export@everestpharmabd.com</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Copyright Bottom bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 font-heading">
+        <span>© 2026 Everest Pharmaceuticals Limited. All rights reserved.</span>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-white">Privacy Policy</a>
+          <a href="#" class="hover:text-white">Terms of Use</a>
+          <a href="#" class="hover:text-white">Site Map</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Video Modal Overlay -->
+  <div id="video-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-500">
+    <div class="relative w-full max-w-4xl bg-brand-dark/95 rounded-3xl border border-white/10 overflow-hidden shadow-2xl transform scale-95 transition-all duration-500" id="video-modal-content">
+      <!-- Close Button -->
+      <button id="close-video-modal" class="absolute top-4 right-4 z-50 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all cursor-pointer focus:outline-none" aria-label="Close Video">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+      
+      <!-- Video Container -->
+      <div class="aspect-video w-full bg-black">
+        <iframe id="video-iframe" class="w-full h-full" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script for counters & interactions -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Mobile Hamburger Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+
+    mobileBtn.addEventListener('click', () => {
+      const isClosed = mobileMenu.classList.contains('pointer-events-none');
+      if (isClosed) {
+        mobileMenu.classList.remove('opacity-0', 'translate-y-[-10px]', 'pointer-events-none');
+        menuIcon.setAttribute('data-lucide', 'x');
+      } else {
+        mobileMenu.classList.add('opacity-0', 'translate-y-[-10px]', 'pointer-events-none');
+        menuIcon.setAttribute('data-lucide', 'menu');
+      }
+      lucide.createIcons();
+    });
+
+    // Scroll Progress Indicator
+    window.addEventListener('scroll', () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('scroll-progress').style.width = scrolled + '%';
+    });
+
+    // Interactive Animated Counters on Scroll
+    const statsSection = document.querySelector('[data-count]');
+    const countElements = document.querySelectorAll('[data-count]');
+    let animated = false;
+
+    const animateCounters = () => {
+      countElements.forEach(el => {
+        const target = parseInt(el.getAttribute('data-count'), 10);
+        const step = parseInt(el.getAttribute('data-step') || '1', 10);
+        let current = 0;
+        const speed = Math.max(10, Math.floor(1000 / (target / step)));
+        
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            current = target;
+            clearInterval(timer);
+          }
+          // Format big numbers
+          if (current >= 1000) {
+            el.textContent = current.toLocaleString() + '+';
+          } else {
+            el.textContent = current + '+';
+          }
+        }, speed);
+      });
+    };
+
+    // Intersection Observer for stats
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !animated) {
+          animateCounters();
+          animated = true;
+        }
+      });
+    }, { threshold: 0.1 });
+
+    if (countElements.length > 0) {
+      observer.observe(countElements[0].parentElement.parentElement);
+    }
+
+    // Interactive Premium Slider Controller
+    const slides = document.querySelectorAll('.hero-slide');
+    const indicators = document.querySelectorAll('.slide-indicator');
+    const labelEl = document.getElementById('slider-label');
+    const prevBtn = document.getElementById('prev-slide-btn');
+    const nextBtn = document.getElementById('next-slide-btn');
+    let currentSlide = 0;
+    let slideInterval;
+    const intervalTime = 7000; // 7 seconds loop
+
+    const showSlide = (index) => {
+      // Deactivate all slides
+      slides.forEach(slide => {
+        slide.classList.remove('active');
+      });
+      // Deactivate all indicators
+      indicators.forEach(indicator => {
+        indicator.classList.remove('bg-brand-lime', 'w-8');
+        indicator.classList.add('bg-white/20', 'w-4');
+      });
+
+      // Clamp/wrap index
+      currentSlide = (index + slides.length) % slides.length;
+      
+      const activeSlide = slides[currentSlide];
+      activeSlide.classList.add('active');
+      
+      // Update label text
+      const labelText = activeSlide.getAttribute('data-label');
+      if (labelEl) labelEl.textContent = labelText;
+
+      // Update indicator
+      const activeIndicator = indicators[currentSlide];
+      if (activeIndicator) {
+        activeIndicator.classList.remove('bg-white/20', 'w-4');
+        activeIndicator.classList.add('bg-brand-lime', 'w-8');
+      }
+
+      // Re-initialize Lucide Icons just in case the active slide elements have icons
+      lucide.createIcons();
+    };
+
+    const nextSlide = () => {
+      showSlide(currentSlide + 1);
+    };
+
+    const prevSlide = () => {
+      showSlide(currentSlide - 1);
+    };
+
+    const startSlideLoop = () => {
+      clearInterval(slideInterval);
+      slideInterval = setInterval(nextSlide, intervalTime);
+    };
+
+    // Event listeners for controls
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        prevSlide();
+        startSlideLoop(); // Reset interval on user interaction
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        nextSlide();
+        startSlideLoop(); // Reset interval on user interaction
+      });
+    }
+
+    indicators.forEach((indicator, index) => {
+      indicator.addEventListener('click', () => {
+        showSlide(index);
+        startSlideLoop(); // Reset interval on user interaction
+      });
+    });
+
+    // Start slideshow
+    startSlideLoop();
+
+    // Video Modal Controller
+    const playVideoBtn = document.getElementById('play-video-btn');
+    const videoModal = document.getElementById('video-modal');
+    const videoModalContent = document.getElementById('video-modal-content');
+    const closeVideoBtn = document.getElementById('close-video-modal');
+    const videoIframe = document.getElementById('video-iframe');
+    const youtubeEmbedUrl = "https://www.youtube.com/embed/JOjm8GeqOjg?autoplay=1&rel=0";
+
+    if (playVideoBtn && videoModal && videoIframe) {
+      playVideoBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        // Set the src of the iframe to load the video and trigger autoplay
+        videoIframe.src = youtubeEmbedUrl;
+        
+        // Show the modal with smooth transitions
+        videoModal.classList.remove('opacity-0', 'pointer-events-none');
+        videoModal.classList.add('opacity-100', 'pointer-events-auto');
+        videoModalContent.classList.remove('scale-95');
+        videoModalContent.classList.add('scale-100');
+        
+        // Prevent body scrolling
+        document.body.classList.add('overflow-hidden');
+      });
+
+      const closeModal = () => {
+        // Hide the modal
+        videoModal.classList.remove('opacity-100', 'pointer-events-auto');
+        videoModal.classList.add('opacity-0', 'pointer-events-none');
+        videoModalContent.classList.remove('scale-100');
+        videoModalContent.classList.add('scale-95');
+        
+        // Clear the iframe src to stop the video playback immediately
+        videoIframe.src = "";
+        
+        // Restore body scrolling
+        document.body.classList.remove('overflow-hidden');
+      };
+
+      if (closeVideoBtn) {
+        closeVideoBtn.addEventListener('click', closeModal);
+      }
+
+      // Close modal on click outside the video container
+      videoModal.addEventListener('click', (e) => {
+        if (e.target === videoModal) {
+          closeModal();
+        }
+      });
+
+      // Close modal on escape key
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !videoModal.classList.contains('pointer-events-none')) {
+          closeModal();
+        }
+      });
+    }
+  </script>
+</body>
+</html>
